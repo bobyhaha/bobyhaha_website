@@ -8,6 +8,23 @@ paginate = 5
   ShowReadingTime = false
   ShowShareButtons = false
 
+  [params.profileMode]
+    enabled = true
+    title = "bobyhaha"
+    subtitle = "Physics, mathematics, and AI notes"
+    imageUrl = "bobyhaha_profile_image.jpg"
+    imageTitle = "bobyhaha profile image"
+    imageWidth = 150
+    imageHeight = 150
+
+    [[params.profileMode.buttons]]
+      name = "About"
+      url = "/about/"
+
+    [[params.profileMode.buttons]]
+      name = "Notes"
+      url = "/notes/"
+
 [[menus.main]]
   name = "About"
   url = "/about/"
