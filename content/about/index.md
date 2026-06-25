@@ -1,12 +1,8 @@
 ---
 title: "About"
-layout: "single"
+layout: "about"
 summary: "My name is Baiyu Zhu. I study physics and mathematics at MIT and write about interpretability, reasoning, physics, mathematics, and AI."
 ---
-
-{{< rawhtml >}}
-<img src="https://bobyhaha.github.io/bobyhaha_website/bobyhaha_profile_image.jpg" alt="photo" width="180" style="float: left; margin: 0 1.25rem 1rem 0; border-radius: 8px;">
-{{< /rawhtml >}}
 
 My name is Baiyu Zhu. Here is my [CV](/bobyhaha_website/cv.pdf).
 
