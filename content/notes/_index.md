@@ -21,6 +21,7 @@ This page reflects that spirit — a place to explore ideas freely, even when th
 ## Current Topics
 
 - **Mechanistic interpretability** — understanding what neural networks are actually doing internally  
+- **Reasoning** — How to make models more efficient and intelligent. 
 - **Physics of AI** — applying physical intuition to machine learning systems  
 - **High energy physics & mathematics** — the fundamental structures underlying reality  
 - **Miscellaneous** — anything else that captures my curiosity  
