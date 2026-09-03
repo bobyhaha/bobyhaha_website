@@ -12,10 +12,6 @@ paginate = 5
     enabled = true
     title = "bobyhaha"
     subtitle = "Physics, mathematics, and AI notes"
-    imageUrl = "bobyhaha_profile_image.jpg"
-    imageTitle = "bobyhaha profile image"
-    imageWidth = 150
-    imageHeight = 150
 
     [[params.profileMode.buttons]]
       name = "About"
