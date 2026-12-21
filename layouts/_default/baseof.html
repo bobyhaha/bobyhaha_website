@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="{{ "design/mark.svg" | relURL }}">
+  <script src="{{ "design/theme.js" | relURL }}"></script>
+  <link rel="stylesheet" href="{{ "design/site.css" | relURL }}">
+</head>
+<body>
+  <header class="bar wrap">
+    <a href="{{ site.Home.RelPermalink }}" class="brand" aria-label="Baiyu Zhu home"><img src="{{ "bobyhaha_profile_image.jpg" | relURL }}?v=9c41b802" alt="" width="38" height="38"><span>bobyhaha</span></a>
+    <nav aria-label="Main">
+      {{ range slice "" "notes" "books" "about" }}
+        <a href="{{ if . }}{{ printf "%s/" . | relURL }}{{ else }}{{ site.Home.RelPermalink }}{{ end }}" {{ if eq (strings.TrimPrefix "/" $.Path) . }}aria-current="page"{{ end }}>{{ . | default "home" | title }}</a>
+      {{ end }}
+      <a href="{{ "cv.pdf" | relURL }}">CV {{ partial "icon.html" "out" }}</a>
+    </nav>
+    <button class="theme" aria-label="Switch color theme">{{ partial "icon.html" "moon" }}{{ partial "icon.html" "sun" }}</button>
+  </header>
+  <main class="wrap">{{ block "main" . }}{{ end }}</main>
+  <footer class="wrap"><span>© {{ now.Year }} Baiyu Zhu</span>
+    <a href="https://cookharder.com/">cookharder.com {{ partial "icon.html" "out" }}</a>
+    <a href="https://megacookingswarm.com/">megacookingswarm.com {{ partial "icon.html" "out" }}</a>
+    <a href="{{ site.Params.github }}">GitHub {{ partial "icon.html" "out" }}</a></footer>
+</body>
+</html>

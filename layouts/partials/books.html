@@ -1,0 +1,15 @@
+<div class="books">
+{{ range $index, $book := . }}
+  <a class="book" data-subject="{{ .subject }}" data-also="{{ .also }}" href="{{ printf "books/%s.pdf" .slug | relURL }}">
+    <div class="cover size-{{ .size }}" aria-hidden="true">
+      <img src="{{ printf "design/covers/%s.svg" .slug | relURL }}" alt="" width="360" height="480" loading="lazy">
+      <small>{{ .subject }} <span>{{ printf "%02d" (add $index 1) }}</span></small>
+      <strong>{{ range .lines }}<span>{{ . }}</span>{{ end }}</strong>
+      {{ with .subtitle }}<em>{{ . }}</em>{{ end }}
+    </div>
+    <h3><span>{{ .title }}</span>{{ partial "icon.html" "out" }}</h3>
+    <p>{{ .description }}</p>
+    <small>PDF · {{ .pages }} pages</small>
+  </a>
+{{ end }}
+</div>

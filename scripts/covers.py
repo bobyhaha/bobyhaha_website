@@ -1,0 +1,207 @@
+"""Rebuild the small, standalone SVG illustrations used by the Books page."""
+from math import cos, sin, exp, pi, tau
+from pathlib import Path
+from random import Random
+
+OUT = Path(__file__).resolve().parents[1] / "static/design/covers"
+OUT.mkdir(parents=True, exist_ok=True)
+cream = "#fff1ce"
+rng = Random(41)
+parts = []
+
+def start(top, bottom):
+    parts.clear()
+    parts.append(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480">
+<defs>
+<linearGradient id="sky" x2=".18" y2="1">
+<stop stop-color="{top}"/><stop offset=".42" stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/>
+</linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h360v480H0z"/>''')
+
+def finish(name):
+    parts.append('<path filter="url(#grain)" opacity=".09" d="M0 0h360v480H0z"/>\n</svg>')
+    (OUT / (name + ".svg")).write_text("\n".join(parts)+"\n")
+
+def path(d, fill="none", stroke="none", width=1, opacity=1):
+    parts.append(f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{width}" opacity="{opacity}"/>')
+
+def line(points, color, width=1, opacity=1):
+    path("M"+" ".join(f"{x:.1f},{y:.1f}" for x,y in points), "none",color,width,opacity)
+
+def dot(x,y,r,color,alpha=1):
+    parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{color}" opacity="{alpha}"/>')
+
+def stars(n=90):
+    for _ in range(n):
+        dot(rng.randrange(360),rng.randrange(165,480),rng.uniform(.4,1.6),cream,.68)
+
+# Spacetime well
+start("#10245c","#2952c7")
+stars()
+dot(209,303,64,"#ffc068")
+dot(209,301,60,"#091c48")
+for k in range(28):
+    r=14+2.1*k+.38*k*k
+    y=464-132*(1-exp(-r/46))
+    parts.append(f'<ellipse cx="209" cy="{y:.1f}" rx="{r:.1f}" ry="{.29*r:.1f}" fill="none" stroke="#9ae6ff" stroke-width="1.3"/>')
+for k in range(40):
+    a=k*tau/40
+    line([(209+r*cos(a),464-132*(1-exp(-r/46))+.29*r*sin(a)) for r in range(14,342,8)],"#98d6ff",.95)
+finish("relativity")
+
+# Strings sweeping out a world sheet
+start("#50225d","#ce5375")
+stars(56)
+dot(286,261,39,"#ffad70")
+for k in range(58):
+    u=k/57
+    path(f'M-10 {248+203*u:.1f} C112 {95+492*u:.1f} 223 {600-405*u:.1f} 380 {289+149*u:.1f}',"none",cream if k%6==0 else "#ffaf97",1.45,.9)
+for i in range(10):
+    parts.append(f'<ellipse cx="171" cy="362" rx="{68+i*2}" ry="{19+i}" transform="rotate({-40+i*3} 171 362)" fill="none" stroke="#fff0cb" stroke-width="1.2"/>')
+finish("strings")
+
+# Field excitations
+start("#104c48","#11363f")
+for k in range(34):
+    y=282+k*6.5
+    pts=[]
+    for x in range(-4,369,5):
+        z=80*exp(-((x-110)/36)**2-((k-8)/5)**2)+100*exp(-((x-254)/45)**2-((k-19)/5)**2)
+        pts.append((x,y-z+8*sin(x*.035+k*.33)))
+    path('M-4 500L'+' '.join(f'{x},{a:.1f}' for x,a in pts)+'L370 500Z','#0d4142','#85e1cb' if k%5 else cream,1.55)
+dot(111,186,9,"#ffae61")
+dot(254,281,9,"#ffae61")
+finish("qft")
+
+# Linked torus sections
+start("#954027","#bf5a32")
+for k in range(54):
+    a=tau*k/54
+    pts=[]
+    for j in range(46):
+        b=j*tau/45
+        r=119+53*cos(b)
+        x,y=r*cos(a),r*sin(a)*.53+53*sin(b)
+        pts.append((183+.94*x+.34*y,374-.34*x+.94*y))
+    line(pts,cream if k%3 else "#ffb473",1.5)
+finish("manifolds")
+
+start("#223948","#357e80")
+# Decision tree
+nodes=[(183,233)]
+for depth in range(5):
+    new=[]
+    for x,y in nodes:
+        for sign in (-1,1):
+            dx=sign*92/2**depth
+            path(f'M{x} {y}q0 22 {dx/2} 26t{dx/2} 26',"none","#a8d9c2",2)
+            new.append((x+dx,y+52))
+        dot(x,y,10-depth,cream if x<180 else "#eaa347")
+    nodes=new
+finish("state")
+
+start("#91302f","#e5693f")
+for i in range(31):
+    line([(x,270+5*i+56*sin(x/55+i*.08)+21*sin(x/23-i*.1)) for x in range(-5,370,4)],cream if i%6==0 else "#ffbb89",1.8)
+finish("analysis")
+
+start("#15385a","#377699")
+for i in range(24):
+    y=220+i*12
+    x=181+90*cos(i*.33)
+    line([(x,y),(362-x,y)],cream,2)
+    dot(x,y,10,"#ffc359")
+    dot(362-x,y,10,"#6cd7ef")
+finish("python")
+
+start("#452559","#733775")
+for step in [7,11,15]:
+    pts=[(183+144*cos(i*tau/32),365+144*sin(i*tau/32)) for i in range(32)]
+    for k,p in enumerate(pts):
+        line([p,pts[(k+step)%32]],cream if step!=11 else "#ffa088",1,.82)
+        dot(*p,3.4,cream)
+finish("algebra")
+
+start("#28326e","#584397")
+layers=[[(x,383+(j-(n-1)/2)*23) for j in range(n)] for x,n in zip([16,100,194,280,356],[3,6,9,5,2])]
+for l,r in zip(layers,layers[1:]):
+    for p in l:
+        for q in r: line([p,q],"#acb9ff",1.1,.62)
+for layer in layers:
+    for p in layer: dot(*p,6.5,cream if p[1]<390 else "#ffb374")
+finish("frontier")
+
+def cube(x,y,s,c):
+    path(f'M{x} {y}l{s} {-s/2} {s} {s/2} {-s} {s/2}Z',c)
+    path(f'M{x} {y}l{s} {s/2}v{s}l{-s} {-s/2}Z',c,opacity=.52)
+    path(f'M{x+s} {y+s/2}l{s} {-s/2}v{s}l{-s} {s/2}Z',c,opacity=.8)
+start("#1c323e","#0e222c")
+for i in range(7):
+    for j in range(7):
+        height=(i*13+j*7+i*j)%4
+        cube(150+(i-j)*32,310+(i+j)*16-height*19,30,"#f29b65" if height==3 else "#88caba")
+finish("infrastructure")
+
+start("#8d3d22","#e18443")
+for i in range(24):
+    line([(x,459-i*1.9-155/(1+exp(-(x-130-i*5)/26))+9*sin(x/17+i*.25)+5*sin(x/5+i*.13)) for x in range(-5,368,3)],cream,1.4,.91)
+finish("training")
+
+start("#173e39","#1d645b")
+for c,x,y in [("#ffbc5b",117,325),("#8fe1c5",253,407)]:
+    for i in range(145):
+        a,b=rng.gauss(0,49),rng.gauss(0,33)
+        dot(x+a,max(242,y+b-.34*a),rng.uniform(1.7,5),c)
+line([(54,510),(305,214)],cream,2.5)
+finish("python-ml")
+
+start("#333355","#4c498c")
+for i in range(14):
+    for j in range(12):
+        if rng.random()<.44: continue
+        path(f'M{j*33-12} {230+i*20}h{rng.choice([7,16,26])}',"none",rng.choice([cream,"#90b6ff","#cb85b0"]),7)
+finish("leetcode")
+
+start("#74323b","#a94756")
+for x,y,r in [(187,365,134),(145,363,90),(264,391,73)]:
+    parts.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="#ffce8e" stroke-width="1.5"/>')
+pts=[(57,399),(184,231),(318,397),(57,399)]
+line(pts,cream,2.3)
+line([(57,399),(252,315),(184,459),(184,231)],cream,1.5)
+for p in pts: dot(*p,6,cream)
+finish("olympiad")
+
+start("#153757","#295985")
+for j in range(24):
+    v=168*.93**j
+    a=j*.14
+    line([(187+v*cos(a+i*pi/2),383+v*sin(a+i*pi/2)) for i in range(5)],cream if j%3 else "#66cdea",2)
+finish("putnam")
+
+# Five views of Fuji in different seasons
+for level,(sky,haze,peak,sun) in enumerate([
+    ("#192850","#93577c","#192647","#ffc68c"),
+    ("#1e515c","#62a8a1","#113e48","#f4e9c5"),
+    ("#8d3628","#e98e52","#583038","#ffdc86"),
+    ("#3f477d","#9897bd","#273461","#fff0cb"),
+    ("#195580","#76b0be","#163e5c","#fb875c")],1):
+    start(sky,haze)
+    sx=70 if level%2 else 275
+    dot(sx,286,51,sun)
+    left=205 if level%2 else 109
+    for k in range(6):
+        x=rng.randint(0,290)
+        path(f'M{x} {rng.randint(260,359)}h{rng.randrange(30,116)}',"none",cream,2,.45)
+    parts.append(f'<g transform="translate({left} 270)">')
+    path("M-270 171Q-83 123 -20 0h38Q84 120 270 171Z",peak)
+    path("M-20 0h38q19 34 45 60l-31-15 10 20-35-41-8 27-9-20-38 38 13-24-36 22Q-41 36-20 0",cream)
+    parts.append('</g>')
+    for k in range(7):
+        y=380+k*18
+        path(f'M0 {y}q80 {-45+10*k} 180 4t180 0V490H0Z',haze if k%2 else peak,opacity=.85)
+    for k in range(23):
+        x=rng.randint(0,310)
+        path(f'M{x} {rng.randint(415,480)}h{rng.randrange(14,72)}',"none",sun,1.4,.6)
+    finish(f"jlpt-n{level}")

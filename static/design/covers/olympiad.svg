@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480">
+<defs>
+<linearGradient id="sky" x2=".18" y2="1">
+<stop stop-color="#74323b"/><stop offset=".42" stop-color="#74323b"/><stop offset="1" stop-color="#a94756"/>
+</linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h360v480H0z"/>
+<circle cx="187" cy="365" r="134" fill="none" stroke="#ffce8e" stroke-width="1.5"/>
+<circle cx="145" cy="363" r="90" fill="none" stroke="#ffce8e" stroke-width="1.5"/>
+<circle cx="264" cy="391" r="73" fill="none" stroke="#ffce8e" stroke-width="1.5"/>
+<path d="M57.0,399.0 184.0,231.0 318.0,397.0 57.0,399.0" fill="none" stroke="#fff1ce" stroke-width="2.3" opacity="1"/>
+<path d="M57.0,399.0 252.0,315.0 184.0,459.0 184.0,231.0" fill="none" stroke="#fff1ce" stroke-width="1.5" opacity="1"/>
+<circle cx="57.0" cy="399.0" r="6.0" fill="#fff1ce" opacity="1"/>
+<circle cx="184.0" cy="231.0" r="6.0" fill="#fff1ce" opacity="1"/>
+<circle cx="318.0" cy="397.0" r="6.0" fill="#fff1ce" opacity="1"/>
+<circle cx="57.0" cy="399.0" r="6.0" fill="#fff1ce" opacity="1"/>
+<path filter="url(#grain)" opacity=".09" d="M0 0h360v480H0z"/>
+</svg>

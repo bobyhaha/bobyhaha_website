@@ -1,32 +1,8 @@
 baseURL = "https://bobyhaha.github.io/bobyhaha_website/"
-title = "bobyhaha"
+title = "Baiyu Zhu"
 theme = "PaperMod"
-paginate = 5
+disableKinds = ["taxonomy", "term"]
 
 [params]
-  homeInfoParams = {Title = "Your Name", Content = "Brief tagline"}
-  ShowReadingTime = false
-  ShowShareButtons = false
-
-  [params.profileMode]
-    enabled = true
-    title = "bobyhaha"
-    subtitle = "Physics, mathematics, and AI notes"
-
-    [[params.profileMode.buttons]]
-      name = "About"
-      url = "/about/"
-
-    [[params.profileMode.buttons]]
-      name = "Notes"
-      url = "/notes/"
-
-[[menus.main]]
-  name = "About"
-  url = "/about/"
-  weight = 1
-
-[[menus.main]]
-  name = "Notes"
-  url = "/notes/"
-  weight = 2
+  description = "I study physics and mathematics at MIT and work on multi-agent AI, emergence, high-energy physics and string theory."
+  github = "https://github.com/bobyhaha"

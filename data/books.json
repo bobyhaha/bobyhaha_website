@@ -1,0 +1,246 @@
+[
+  {
+    "slug": "relativity",
+    "title": "Advanced General Relativity",
+    "subject": "Physics",
+    "description": "Black holes, radiation and quantum fields in curved spacetime.",
+    "pages": 509,
+    "lines": [
+      "Advanced General",
+      "Relativity"
+    ],
+    "size": 9
+  },
+  {
+    "slug": "strings",
+    "title": "String Theory",
+    "subject": "Physics",
+    "description": "From classical strings to D-branes, compactification and holography.",
+    "pages": 512,
+    "lines": [
+      "String",
+      "Theory"
+    ],
+    "size": 16
+  },
+  {
+    "slug": "qft",
+    "title": "Advanced Quantum Field Theory",
+    "subject": "Physics",
+    "description": "A detailed QFT course on renormalization, gauge dynamics and scattering.",
+    "pages": 510,
+    "lines": [
+      "Advanced",
+      "Quantum",
+      "Field Theory"
+    ],
+    "size": 11
+  },
+  {
+    "slug": "manifolds",
+    "title": "Smooth Manifolds, Lie Groups and Lie Algebras",
+    "subject": "Mathematics",
+    "description": "Geometry, symmetry and representation theory in mathematical physics.",
+    "pages": 459,
+    "also": "Physics",
+    "lines": [
+      "Smooth Manifolds,",
+      "Lie Groups and",
+      "Lie Algebras"
+    ],
+    "size": 9
+  },
+  {
+    "slug": "state",
+    "title": "State, Information and Control",
+    "subject": "AI & ML",
+    "description": "A mathematical approach to reinforcement learning and agent state.",
+    "pages": 509,
+    "lines": [
+      "State, Information",
+      "and Control"
+    ],
+    "size": 9
+  },
+  {
+    "slug": "analysis",
+    "title": "Analysis",
+    "subject": "Mathematics",
+    "description": "Fourier series, complex functions, measure theory and functional analysis.",
+    "pages": 656,
+    "lines": [
+      "Analysis"
+    ],
+    "size": 16
+  },
+  {
+    "slug": "python",
+    "title": "Python in Depth",
+    "subject": "Programming",
+    "description": "Objects, concurrency, performance and the Python data model.",
+    "pages": 634,
+    "lines": [
+      "Python",
+      "in Depth"
+    ],
+    "size": 15
+  },
+  {
+    "slug": "algebra",
+    "title": "Abstract Algebra",
+    "subject": "Mathematics",
+    "description": "From groups and rings to representations and homological algebra.",
+    "pages": 517,
+    "lines": [
+      "Abstract",
+      "Algebra"
+    ],
+    "size": 15
+  },
+  {
+    "slug": "frontier",
+    "title": "Frontier Machine Learning and Reinforcement Learning",
+    "subject": "AI & ML",
+    "description": "An interview guide to language models and reinforcement learning.",
+    "pages": 721,
+    "lines": [
+      "Frontier Machine",
+      "Learning and",
+      "Reinforcement",
+      "Learning"
+    ],
+    "size": 9
+  },
+  {
+    "slug": "infrastructure",
+    "title": "LLM Infrastructure",
+    "subject": "AI & ML",
+    "description": "From silicon to serving, with kernels, distributed training and inference.",
+    "pages": 230,
+    "lines": [
+      "LLM",
+      "Infrastructure"
+    ],
+    "size": 11
+  },
+  {
+    "slug": "training",
+    "title": "Training Large-Scale RL",
+    "subject": "AI & ML",
+    "description": "From policy gradients to distributed training systems for language models.",
+    "pages": 114,
+    "lines": [
+      "Training",
+      "Large-Scale RL"
+    ],
+    "size": 11
+  },
+  {
+    "slug": "python-ml",
+    "title": "Python for Machine Learning",
+    "subject": "Programming",
+    "description": "Python internals and the libraries behind the machine learning stack.",
+    "pages": 510,
+    "lines": [
+      "Python for",
+      "Machine Learning"
+    ],
+    "size": 9
+  },
+  {
+    "slug": "leetcode",
+    "title": "LeetCode 101 · Python Edition",
+    "subject": "Programming",
+    "description": "A Chinese-language Python adaptation of Chang Gao’s second edition.",
+    "pages": 561,
+    "lines": [
+      "LeetCode 101",
+      "Python Edition"
+    ],
+    "size": 11
+  },
+  {
+    "slug": "olympiad",
+    "title": "Olympiad Mathematics",
+    "subject": "Mathematics",
+    "description": "Algebra, number theory, combinatorics and geometry for the IMO.",
+    "pages": 1013,
+    "lines": [
+      "Olympiad",
+      "Mathematics"
+    ],
+    "size": 11
+  },
+  {
+    "slug": "putnam",
+    "title": "The Putnam Training Manual",
+    "subject": "Mathematics",
+    "description": "Proof techniques and practice problems for the Putnam competition.",
+    "pages": 590,
+    "lines": [
+      "The Putnam",
+      "Training Manual"
+    ],
+    "size": 10
+  },
+  {
+    "slug": "jlpt-n5",
+    "title": "JLPT N5 · First Steps in Japanese",
+    "subject": "Japanese",
+    "description": "Kana, vocabulary, grammar and short stories for beginners.",
+    "pages": 712,
+    "lines": [
+      "JLPT N5"
+    ],
+    "subtitle": "First Steps in Japanese",
+    "size": 14
+  },
+  {
+    "slug": "jlpt-n4",
+    "title": "JLPT N4 · The Road to Intermediate Japanese",
+    "subject": "Japanese",
+    "description": "Kanji, grammar and reading practice across twenty lessons.",
+    "pages": 785,
+    "lines": [
+      "JLPT N4"
+    ],
+    "subtitle": "The Road to Intermediate Japanese",
+    "size": 14
+  },
+  {
+    "slug": "jlpt-n3",
+    "title": "JLPT N3 · The Complete N3 Course",
+    "subject": "Japanese",
+    "description": "Graded readings, grammar exercises and a mock exam.",
+    "pages": 704,
+    "lines": [
+      "JLPT N3"
+    ],
+    "subtitle": "The Complete N3 Course",
+    "size": 14
+  },
+  {
+    "slug": "jlpt-n2",
+    "title": "JLPT N2 · A Complete Course",
+    "subject": "Japanese",
+    "description": "Thematic vocabulary, grammar comparisons and reading comprehension.",
+    "pages": 629,
+    "lines": [
+      "JLPT N2"
+    ],
+    "subtitle": "A Complete Course",
+    "size": 14
+  },
+  {
+    "slug": "jlpt-n1",
+    "title": "JLPT N1 · The Complete Guide",
+    "subject": "Japanese",
+    "description": "Advanced vocabulary, kanji, grammar, reading and listening.",
+    "pages": 545,
+    "lines": [
+      "JLPT N1"
+    ],
+    "subtitle": "The Complete Guide",
+    "size": 14
+  }
+]

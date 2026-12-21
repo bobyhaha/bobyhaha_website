@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="inside library">
+  <h1>Books</h1>
+  <p>My collection of AI-assisted study guides, most made with Claude. Check important details against the original sources.</p>
+  <div class="tools">
+    <div class="subjects" role="group" aria-label="Filter by subject">
+      {{ range slice "All" "Physics" "Mathematics" "AI & ML" "Programming" "Japanese" }}
+        <button aria-pressed="{{ eq . "All" }}">{{ . }}</button>
+      {{ end }}
+    </div>
+    <label class="searchbox">{{ partial "icon.html" "search" }}<input type="search" placeholder="Search books" aria-label="Search books"></label>
+  </div>
+  <p id="count" role="status">{{ len hugo.Data.books }} books</p>
+  {{ partial "books.html" hugo.Data.books }}
+  <script defer src="{{ "design/books.js" | relURL }}"></script>
+</section>
+{{ end }}

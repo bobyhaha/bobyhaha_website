@@ -1,0 +1,17 @@
+:root {--faint:#686d77}
+body {background:#fdfdfb}
+.blog a {color:#214ee3}
+.blog .back {display:inline-block;font:500 15px system-ui;margin:0 0 28px;text-decoration:none}
+.blog .back:hover {text-decoration:underline}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --ink:#e6e7ea;
+  --muted:#bec4cd;
+  --faint:#acb3c1;
+  --surface:#1b202a;
+  --border:#363a43;
+  --border-em:#505763;
+  --accent-bg:#1c2943;
+}
+[data-theme=dark] body {background:#111319}
+[data-theme=dark] .blog a {color:#8daaff}

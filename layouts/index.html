@@ -1,0 +1,50 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="intro">
+    <h1>Baiyu Zhu<span>.</span></h1>
+    <p>I study physics and mathematics at MIT.</p>
+    <p>I work on AI and physics. In AI, I’m especially interested in multi-agent systems and emergent behavior. In physics, I focus on high-energy physics and string theory.</p>
+    <div class="links">
+      <a href="{{ "about/" | relURL }}">More about me {{ partial "icon.html" "right" }}</a>
+      <a href="{{ site.Params.github }}">GitHub {{ partial "icon.html" "out" }}</a>
+    </div>
+  </div>
+  <figure class="phase">
+    <div class="plot">
+      <canvas tabindex="0" aria-label="Lorenz attractor. Drag or use the arrow keys to rotate. Double-click to reset."></canvas>
+      <span class="plus tl"></span><span class="plus tr"></span><span class="plus bl"></span><span class="plus br"></span>
+    </div>
+    <figcaption><span class="figure-number">Fig. 01</span><b class="scene-label" aria-live="polite">Lorenz attractor</b>
+      <button class="motion" aria-label="Pause animation">{{ partial "icon.html" "pause" }}{{ partial "icon.html" "play" }}</button>
+      <button class="reset-view" aria-label="Reset view" title="Reset view">{{ partial "icon.html" "reset" }}</button>
+    </figcaption>
+    <div class="scenes" role="group" aria-label="Choose animation">
+      <button aria-pressed="true">Chaos</button>
+      <button aria-pressed="false">Emergence</button>
+      <button aria-pressed="false">Strings</button>
+      <button aria-pressed="false">Waves</button>
+    </div>
+  </figure>
+  <script defer src="{{ "design/lorenz.js" | relURL }}"></script>
+</section>
+<section id="publications">
+  <div class="section-title"><h2>Publications</h2></div>
+  <a class="note publication" href="https://zhentingqi.github.io/blogs/steps-towards-artificial-collective-intelligence/">
+    <img src="{{ "design/collective.svg" | relURL }}" alt="" width="96" height="68">
+    <div>
+      <h3>Steps Towards Artificial Collective Intelligence</h3>
+      <p>Zhenting Qi, <strong>Baiyu Zhu</strong>, Bowen Yu, Guowei Xu, Xingjian Bai, Qiyao Liang, Fuming Yang and Yilun Du</p>
+    </div>
+    <time datetime="2026-11-23">Nov 23, 2026</time>
+    {{ partial "icon.html" "out" }}
+  </a>
+</section>
+<section class="recent">
+  <div class="section-title"><h2>Selected notes</h2><a href="{{ "notes/" | relURL }}">All notes {{ partial "icon.html" "right" }}</a></div>
+  {{ partial "notes.html" . }}
+</section>
+<section class="shelf">
+  <div class="section-title"><h2>Books</h2><a href="{{ "books/" | relURL }}">All {{ len hugo.Data.books }} books {{ partial "icon.html" "right" }}</a></div>
+  {{ partial "books.html" (first 4 hugo.Data.books) }}
+</section>
+{{ end }}
