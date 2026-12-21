@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480">
+<defs>
+<linearGradient id="sky" x2=".18" y2="1">
+<stop stop-color="#292454"/><stop offset=".42" stop-color="#292454"/><stop offset="1" stop-color="#5945a3"/>
+</linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h360v480H0z"/>
+<clipPath id="plane"><circle cx="180" cy="386" r="162"/></clipPath><g clip-path="url(#plane)">
+<circle cx="89.00" cy="360" r="37.30" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="86.92" cy="360" r="42.14" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="84.24" cy="360" r="47.75" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="80.80" cy="360" r="54.33" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="76.31" cy="360" r="62.14" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="70.41" cy="360" r="71.56" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="62.51" cy="360" r="83.16" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="51.70" cy="360" r="97.83" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="36.49" cy="360" r="117.07" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="14.17" cy="360" r="143.56" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="-20.66" cy="360" r="182.68" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="-80.58" cy="360" r="247.01" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="-203.34" cy="360" r="374.25" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="-577.59" cy="360" r="753.03" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<path d="M180.0,236.0 180.0,480.0" fill="none" stroke="#fff1ce" stroke-width="1" opacity="0.7"/>
+<circle cx="937.59" cy="360" r="753.03" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="563.34" cy="360" r="374.25" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="440.58" cy="360" r="247.01" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="380.66" cy="360" r="182.68" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="345.83" cy="360" r="143.56" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="323.51" cy="360" r="117.07" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="308.30" cy="360" r="97.83" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="297.49" cy="360" r="83.16" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="289.59" cy="360" r="71.56" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="283.69" cy="360" r="62.14" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="279.20" cy="360" r="54.33" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="275.76" cy="360" r="47.75" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="273.08" cy="360" r="42.14" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="271.00" cy="360" r="37.30" fill="none" stroke="#9dcaff" stroke-width="1.4"/>
+<circle cx="180" cy="990.45" r="635.89" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="669.76" r="320.69" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="560.38" r="216.89" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="503.76" r="166.00" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="468.17" r="136.34" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="443.00" r="117.38" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="423.69" r="104.62" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="407.92" r="95.84" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="394.38" r="89.84" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="382.24" r="85.93" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="370.93" r="83.72" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="360.00" r="83.00" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="349.07" r="83.72" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="337.76" r="85.93" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="325.62" r="89.84" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="312.08" r="95.84" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="296.31" r="104.62" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="277.00" r="117.38" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="251.83" r="136.34" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="216.24" r="166.00" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="159.62" r="216.89" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="50.24" r="320.69" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+<circle cx="180" cy="-270.45" r="635.89" fill="none" stroke="#fff1ce" stroke-width="1.1"/>
+</g>
+<circle cx="97.0" cy="360.0" r="7.0" fill="#ffae55" opacity="1"/>
+<circle cx="263.0" cy="360.0" r="7.0" fill="#ffae55" opacity="1"/>
+<path filter="url(#grain)" opacity=".09" d="M0 0h360v480H0z"/>
+</svg>

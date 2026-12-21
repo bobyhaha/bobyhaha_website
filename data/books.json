@@ -37,6 +37,19 @@
     "size": 11
   },
   {
+    "slug": "cft",
+    "title": "Conformal Field Theory",
+    "subject": "Physics",
+    "description": "Philippe Di Francesco, Pierre Mathieu and David Sénéchal.",
+    "publisher": "Springer · 1997",
+    "url": "https://link.springer.com/book/10.1007/978-1-4612-2256-9",
+    "lines": [
+      "Conformal",
+      "Field Theory"
+    ],
+    "size": 11
+  },
+  {
     "slug": "manifolds",
     "title": "Smooth Manifolds, Lie Groups and Lie Algebras",
     "subject": "Mathematics",

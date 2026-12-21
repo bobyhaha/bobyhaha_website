@@ -224,3 +224,25 @@ for i in range(-9,13):
 line([(226+142*(t*t-1),371+112*t*(t*t-1)) for t in [i/100 for i in range(-145,146)]],cream,3)
 dot(226,371,6,cream)
 finish("algebraic-geometry")
+
+# A bipolar coordinate grid from the conformal map z = a coth(w/2).
+start("#292454", "#5945a3")
+for i in range(-14, 15):
+    if i == 0:
+        line([(180,236),(180,480)],cream,1,.7)
+        continue
+    t = abs(i)*.11
+    center = 83*(exp(t)+exp(-t))/(exp(t)-exp(-t))
+    radius = 166/(exp(t)-exp(-t))
+    x=180+(center if i>0 else -center)
+    parts.append(f'<circle cx="{x:.2f}" cy="360" r="{radius:.2f}" fill="none" stroke="#9dcaff" stroke-width="1.4"/>')
+for i in range(1,24):
+    a=i*pi/24
+    y=360+83*cos(a)/sin(a)
+    radius=83/sin(a)
+    parts.append(f'<circle cx="180" cy="{y:.2f}" r="{radius:.2f}" fill="none" stroke="{cream}" stroke-width="1.1"/>')
+parts.insert(1,'<clipPath id="plane"><circle cx="180" cy="386" r="162"/></clipPath><g clip-path="url(#plane)">')
+parts.append('</g>')
+for x in (97,263):
+    dot(x,360,7,"#ffae55")
+finish("cft")
