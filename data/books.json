@@ -255,18 +255,5 @@
     ],
     "subtitle": "The Complete Guide",
     "size": 14
-  },
-  {
-    "slug": "algebraic-geometry",
-    "title": "Equations, Spaces, and Curves",
-    "subject": "Mathematics",
-    "description": "A first course in algebraic geometry, from double points to the group law on a cubic.",
-    "pages": 236,
-    "lines": [
-      "Equations,",
-      "Spaces, and",
-      "Curves"
-    ],
-    "size": 11
   }
 ]
