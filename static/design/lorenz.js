@@ -24,7 +24,7 @@
     }
   }
   // Positions and speeds for these three scenes use a 600 by 380 drawing area.
-  const scenes = ["Lorenz attractor","Emergent flocking","Closed string · worldsheet","QCD · Particle jets"];
+  const scenes = ["Lorenz attractor","Emergent flocking","String interaction","QCD · Particle jets"];
   const selectors = document.querySelectorAll(".scenes button");
   let scene = 0, flock = [], stepTime = 0;
 
@@ -95,31 +95,104 @@
     ctx.restore();
   }
 
-  // A closed loop with counterpropagating periodic modes. Each slice is an earlier time.
+  // A worldsheet with two interaction points. Each time slice is a Cassini
+  // oval |w² - a| = b in the transverse plane. Its two square-root branches
+  // form one closed string for a < b and two separate loops for a > b.
+  const tau=2*Math.PI, segments=96;
+  const angles=Array.from({length:segments+1},(_,k)=>{
+    const t=tau*(k/segments-.5), angle=t+.62*Math.sin(t);
+    return [Math.cos(angle),Math.sin(angle)];
+  });
   function drawString(time) {
-    const slices=74;
-    for (let j=slices;j>=0;j--) {
-      const u=j/slices, t=time-5.5*u;
+    const css=getComputedStyle(root), blue=ctx.strokeStyle;
+    const paper=css.getPropertyValue("--paper").trim();
+    const az=.49+yaw-.82+.08*Math.sin(time*.46);
+    const c=Math.cos(az), s=Math.sin(az);
+    const roll=pitch+.21, v=Math.sin(roll), w=Math.cos(roll);
+    const size=Math.min(1,172/(235*Math.abs(v)+150*Math.abs(w)));
+    ctx.translate(300,190);
+    ctx.rotate(-.105);
+    ctx.scale(size,size);
+    ctx.lineJoin="round";
+    ctx.lineCap="round";
+
+    function slice(u) {
+      const h=Math.sin(Math.PI*u)**2;
+      const a=1.28*h, b=.67+.07*Math.cos(tau*u-time*1.3);
+      const twist=.51*Math.sin(tau*u-.72*time)+.22*Math.cos(2*tau*u+.56*time);
+      const ct=Math.cos(twist), st=Math.sin(twist);
+      const x=(u-.5)*464;
+      const rings=[[],[]];
+      for (const [ca,sa] of angles) {
+        const re=a+b*ca, im=b*sa, length=Math.hypot(re,im);
+        const y=106*Math.sqrt(Math.max(0,(length+re)/2));
+        const z=106*Math.sign(im)*Math.sqrt(Math.max(0,(length-re)/2))*(1+.62*h);
+        const dy=y*ct-z*st, dz=y*st+z*ct;
+        for(let i=0;i<2;i++) {
+          const sign=i ? -1 : 1;
+          const X=x*c+sign*dz*s;
+          const Y=sign*dy*w-(sign*dz*c-x*s)*v;
+          rings[i].push([X,Y]);
+        }
+      }
+      return {rings,split:a>b};
+    }
+    function outline({rings,split}) {
       ctx.beginPath();
-      for (let k=0;k<=170;k++) {
-        const a=k*Math.PI/85;
-        const r=87+17*Math.cos(3*a-2*t)+12*Math.sin(2*a+1.3*t);
-        const X=r*Math.cos(a+yaw);
-        const Y=r*Math.sin(a+yaw);
-        const Z=34*Math.sin(2*a+1.3*t)+21*Math.cos(3*a-2*t);
-        const x=495-390*u+.58*X+.6*Z;
-        const y=225-70*u+Y*Math.cos(pitch)-Z*Math.sin(pitch);
-        ctx.lineTo(x,y);
+      for (const ring of rings) {
+        if (split) ctx.moveTo(...ring[0]);
+        for (const p of ring) ctx.lineTo(...p);
+        if (split) ctx.closePath();
       }
       ctx.closePath();
-      ctx.lineWidth=j===0 ? 3 : j%8===0 ? 1.25 : .8;
-      ctx.globalAlpha=j===0 ? 1 : .32+.34*(1-u);
+    }
+    const count=84, phase=(time/7+.59)%1;
+    let prev;
+    for (let j=0;j<=count;j++) {
+      const u=s<0 ? 1-j/count : j/count;
+      const layer=slice(u);
+      if (prev) {
+        ctx.beginPath();
+        for (let i=0;i<2;i++) {
+          for(let k=0;k<segments;k+=12) {
+            ctx.moveTo(...prev.rings[i][k]);
+            ctx.lineTo(...layer.rings[i][k]);
+          }
+        }
+        ctx.lineWidth=.8;
+        ctx.globalAlpha=.28;
+        ctx.stroke();
+      }
+      outline(layer);
+      ctx.fillStyle=paper;
+      ctx.globalAlpha=.095;
+      ctx.fill();
+      const rim=j===0 || j===count;
+      ctx.lineWidth=rim ? 2 : .92;
+      ctx.globalAlpha=rim ? .94 : .38+.26*j/count;
       ctx.stroke();
+      prev=layer;
+    }
+    // Follow a single time slice through the split and recombination.
+    const active=slice(phase);
+    outline(active);
+    ctx.globalAlpha=Math.min(1,phase*24,(1-phase)*24);
+    ctx.strokeStyle=paper;
+    ctx.lineWidth=5;
+    ctx.stroke();
+    ctx.strokeStyle=ctx.fillStyle=blue;
+    ctx.lineWidth=2.8;
+    ctx.stroke();
+    for (const ring of active.rings) {
+      const k=Math.floor(segments*(.5+.46*Math.sin(time*2)));
+      ctx.beginPath();
+      ctx.arc(...ring[k],4.5,0,tau);
+      ctx.fill();
     }
   }
   // Stylized collider event display. The solenoid axis is x. Charged
   // tracks follow helices out to the barrel or one of the endcaps.
-  const radius=130, end=220, tau=2*Math.PI;
+  const radius=130, end=220;
   const shell=[];
   function ring(x,r) {
     return Array.from({length:81},(_,j)=>[x,r*Math.cos(j*tau/80),r*Math.sin(j*tau/80)]);
