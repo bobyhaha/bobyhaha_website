@@ -24,7 +24,7 @@
     }
   }
   // Positions and speeds for these three scenes use a 600 by 380 drawing area.
-  const scenes = ["Lorenz attractor","Emergent flocking","Closed string · worldsheet","Wave interference"];
+  const scenes = ["Lorenz attractor","Emergent flocking","Closed string · worldsheet","QCD · Particle jets"];
   const selectors = document.querySelectorAll(".scenes button");
   let scene = 0, flock = [], stepTime = 0;
 
@@ -117,25 +117,118 @@
       ctx.stroke();
     }
   }
-  // Superpose two radial wave trains and project the surface as a wire mesh.
-  function drawWaves(time) {
-    const angle=yaw-.36, c=Math.cos(angle), s=Math.sin(angle);
-    const tilt=.45+.25*Math.sin(pitch);
-    const scale=Math.min(1,159/(232*tilt+55));
-    for(let j=0;j<=88;j++) {
-      const v=(j-44)*5, half=Math.sqrt(220*220-v*v);
-      ctx.beginPath();
-      for (let k=0;k<=150;k++) {
-        const u=half*(k/75-1);
-        const x=u*c-v*s, y=u*s+v*c;
-        const ripple=d=>Math.cos(d*.103-time*3.6)*43/Math.sqrt(1+d/35);
-        const z=ripple(Math.hypot(x-82,y))+ripple(Math.hypot(x+82,y));
-        ctx.lineTo(300+u*1.2,191+scale*(v*tilt-z));
+  // Stylized collider event display. The solenoid axis is x. Charged
+  // tracks follow helices out to the barrel or one of the endcaps.
+  const radius=130, end=220, tau=2*Math.PI;
+  const shell=[];
+  function ring(x,r) {
+    return Array.from({length:81},(_,j)=>[x,r*Math.cos(j*tau/80),r*Math.sin(j*tau/80)]);
+  }
+  function detectorLayer(r,length,count) {
+    for (let i=-count;i<=count;i++) {
+      const rim=Math.abs(i)===count;
+      shell.push([ring(i*length/count,r),rim ? .54 : .17,rim ? 1.3 : .8]);
+    }
+    for (let i=0;i<24;i++) {
+      const y=r*Math.cos(i*tau/24), z=r*Math.sin(i*tau/24);
+      shell.push([[[-length,y,z],[length,y,z]],.2,.8]);
+    }
+  }
+  detectorLayer(radius,end,6);
+  detectorLayer(52,118,3);
+  for (const x of [-end,end]) {
+    for (const r of [22,86,120]) shell.push([ring(x,r),.33,.9]);
+    for (let i=0;i<48;i++) {
+      const a=i*tau/48, r=i%4===0 ? 22 : 120;
+      shell.push([[[x,r*Math.cos(a),r*Math.sin(a)],[x,radius*Math.cos(a),radius*Math.sin(a)]],.42,1]);
+    }
+  }
+
+  let eventId, tracks;
+  function collision(id) {
+    eventId=id;
+    let seed=718+id;
+    const random=()=>((seed=seed*16807%2147483647)/2147483647);
+    const spread=()=>random()+random()+random()-1.5;
+    const theta=[.52,-.62,.85,-.47][id%4], phi=.55*spread();
+    tracks=[];
+    for (const sign of [-1,1]) {
+      for (let i=0;i<53;i++) {
+        const soft=i>=39, width=soft ? 1.9 : .33;
+        const angle=theta+width*spread(), depth=phi+width*spread();
+        const vx=sign*Math.cos(angle)*Math.cos(depth);
+        const vy=sign*Math.sin(angle)*Math.cos(depth), vz=sign*Math.sin(depth);
+        const bend=(random()<.5 ? 1 : -1)*(soft ? .016+random()*.023 : .0005+random()*.003);
+        const path=[[0,0,0]];
+        for (let s=4;s<=410;s+=4) {
+          const sin=Math.sin(s*bend)/bend, cos=(1-Math.cos(s*bend))/bend;
+          const p=[s*vx,vy*sin-vz*cos,vz*sin+vy*cos];
+          const extent=Math.max(Math.abs(p[0])/end,Math.hypot(p[1],p[2])/radius);
+          if (extent>=1) {
+            path.push(p.map(v=>v/extent));
+            break;
+          }
+          path.push(p);
+        }
+        tracks.push({path,soft,delay:.35*random(),energy:soft ? 0 : .04+.16*random()**2});
       }
-      ctx.lineWidth=j%5===0 ? 1.5:.88;
-      ctx.globalAlpha=.75;
+    }
+  }
+
+  function drawJets(time) {
+    const clock=time+1.45, age=clock%5.5, id=Math.floor(clock/5.5);
+    if (eventId!==id) collision(id);
+    const angle=.42+(yaw-.82)+.14*Math.sin(time*.55);
+    const roll=pitch+.21+time*.16;
+    const c=Math.cos(angle), s=Math.sin(angle), u=Math.cos(roll), v=Math.sin(roll);
+    // Allow for the detector tilt and the energy bars beyond its surface.
+    const scale=.94;
+    ctx.translate(300,190);
+    ctx.rotate(-.13);
+    ctx.scale(scale,scale);
+    function projectPoint([x,y,z]) {
+      return [x*c+(z*u+y*v)*s,y*u-z*v];
+    }
+    function dot(p,r,alpha) {
+      ctx.globalAlpha=alpha;
+      ctx.beginPath();
+      ctx.arc(...projectPoint(p),r,0,tau);
+      ctx.fill();
+    }
+    function trace(path,alpha,width) {
+      ctx.globalAlpha=alpha;
+      ctx.lineWidth=width;
+      ctx.beginPath();
+      for (const p of path) ctx.lineTo(...projectPoint(p));
       ctx.stroke();
     }
+    for (const line of shell) trace(...line);
+    trace([[-282,0,0],[282,0,0]],.38,1);
+    const fade=Math.min(1,(5.5-age)/.75);
+    for (const {path,soft,delay,energy} of tracks) {
+      const t=age-delay;
+      if (t<0) continue;
+      const n=path.length-1, head=Math.min(n,Math.floor(t*69));
+      trace(path.slice(0,head+1),fade*(soft ? .45 : .76),soft ? 1 : 1.35);
+      if (head<n) dot(path[head],2.3,fade);
+      else if (energy) {
+        const hit=path[n], size=energy*Math.min(1,(t-n/69)*5);
+        const tip=hit.map(a=>a*(1+size));
+        trace([hit,tip],.54*fade,3.7);
+        dot(hit,2,fade);
+      }
+    }
+    // Highlight a few paths at a time, including during the event hold.
+    for (let i=0;i<tracks.length;i+=7) {
+      const {path,delay}=tracks[i];
+      const f=(age-delay)*.48;
+      if (f<0) continue;
+      const k=Math.min(Math.floor((f%1)*(path.length-1)),Math.floor((age-delay)*69));
+      trace(path.slice(Math.max(0,k-6),k+1),fade,2.2);
+      dot(path[k],2.8,fade);
+    }
+    dot([0,0,0],5,1);
+    dot([0,0,0],10+17*Math.min(1,age),Math.max(0,.23-age*.25));
   }
   function drawScene() {
     ctx.clearRect(0,0,canvas.width,canvas.height);
@@ -144,7 +237,7 @@
     ctx.strokeStyle=ctx.fillStyle=getComputedStyle(root).getPropertyValue("--blue").trim();
     if (scene===1) drawFlock();
     if (scene===2) drawString(elapsed/1000);
-    if (scene===3) drawWaves(elapsed/1000);
+    if (scene===3) drawJets(elapsed/1000);
     ctx.restore();
   }
   selectors.forEach((button,i)=>button.onclick=()=>{
