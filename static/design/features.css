@@ -1,0 +1,94 @@
+.study {--accent:#bd501d;--tint:color-mix(in srgb,var(--blue) 3%,var(--paper));max-width:720px;margin:62px auto 90px;font:19px/1.7 var(--serif);color:var(--text)}
+[data-theme=dark] .study {--accent:#ffae77}
+.study :is(h1,h2,strong,b) {color:var(--ink)}
+.study :is(h2,figure) {scroll-margin-top:28px}
+.study h1 {font-size:clamp(44px,6vw,67px);margin:28px 0 20px;line-height:1.04;text-wrap:balance}
+.study h2 {font-size:clamp(32px,3.6vw,41px);margin:56px 0 18px;text-wrap:balance}
+.study p {margin:0 0 1.05em}
+.study .lede {font-size:1.27em;line-height:1.45;color:var(--ink);letter-spacing:-.015em}
+.study a {color:var(--blue);text-underline-offset:4px;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--blue) 45%,transparent)}
+.study a:hover {text-decoration-color:currentColor}
+.study :is(.byline,.study-back) {font:14px/1.5 var(--mono)}
+.byline {display:flex;align-items:center;flex-wrap:wrap;gap:6px 26px;color:var(--quiet)}
+.study .byline a,.study .study-back {text-decoration:none}
+.study-back {display:inline-block;margin-top:36px}
+.study code {font: .85em var(--mono);color:var(--ink);white-space:nowrap}
+.study sup {line-height:0}
+.equations {margin:26px 0 30px;font:italic 1.1em/1.7 var(--serif);color:var(--ink);text-align:center}
+.study-figure,.study details,.study table {font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.study-figure {margin:34px -32px;padding:22px 30px 19px;border-block:1px solid var(--rule);background:var(--tint)}
+.study-figure [hidden] {display:none!important}
+.study-figure svg {display:block}
+.study-figure svg text {fill:var(--quiet);font:12px var(--mono)}
+.study-figure figcaption {display:block;color:var(--quiet);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0;margin-top:15px;padding-top:13px;border-top:1px solid var(--rule)}
+.figure-heading {display:flex;align-items:baseline;gap:13px;font-weight:600;font-size:17px;letter-spacing:-.02em;color:var(--ink);margin-bottom:18px;line-height:1.34}
+.figure-heading small {font:13px var(--mono);color:var(--blue);white-space:nowrap}
+.scores,.signs,.plot-controls,.experiment-controls {display:flex;align-items:center;gap:18px}
+.scores {gap:12%;font:13px var(--mono);color:var(--quiet);margin:0 0 10px 43px}
+.scores small {display:block;font:12px/1.4 system-ui,sans-serif}
+.scores strong {font:500 32px/1.25 var(--serif);color:var(--ink)}
+.key {display:block;font:500 14px/1.4 system-ui,sans-serif}
+.key:before {display:inline-block;content:"";height:9px;width:9px;border-radius:50%;margin-right:7px;background:currentColor}
+.square {color:var(--blue)}
+.gaussian {color:var(--accent)}
+#history {cursor:crosshair}
+.study-figure label {font:13px var(--mono);display:flex;gap:8px;white-space:nowrap}
+.study-figure output {color:var(--blue);min-width:6ch}
+.study-figure input[type=range] {width:100%;min-width:0;margin:0;height:32px;accent-color:var(--blue);cursor:pointer}
+.walkthrough {display:grid;align-items:center;grid-template-columns:44% 1fr;gap:24px}
+.walkthrough svg {width:100%}
+.study-figure button {font:500 13px/1.4 system-ui,sans-serif;padding:6px 8px;border:1px solid var(--rule);border-radius:5px;background:var(--paper)}
+.study-figure button:hover {border-color:var(--blue)}
+.study-figure button[aria-pressed=true] {background:var(--blue);color:var(--paper);border-color:var(--blue)}
+#write-controls,#projection {display:flex;gap:5px;flex-wrap:wrap}
+#write-controls {margin-bottom:20px}
+#write-title {font:600 14px var(--mono)}
+.study #write-copy {margin:8px 0 0;min-height:4.7em}
+.plot-controls {justify-content:space-between;flex-wrap:wrap;gap:10px}
+#cloud-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+#cloud-grid>div {background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:10px 12px}
+#cloud-grid>div>div {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 8px}
+#cloud-grid span {font:12px var(--mono);color:var(--quiet)}
+#cloud-grid svg {width:100%;background:radial-gradient(circle,var(--dots) .7px,transparent 1px) center/15px 15px}
+#cloud-grid path {stroke-width:3.7;stroke-linecap:round}
+#cloud-grid g {opacity:.69}
+#cloud-grid circle {stroke-width:3;fill:var(--paper)}
+.study table {width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+.study th,.study td {padding:8px 4px;border-bottom:1px solid var(--rule)}
+.study th:first-child,.study caption {text-align:left}
+.study caption {color:var(--blue);font:13px var(--mono);padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.study thead {color:var(--quiet);font-size:.9em;line-height:1.25}
+.result-table {margin:35px 0;overflow:auto}
+.study details {padding:14px 0;border-block:1px solid var(--rule);margin:16px 0}
+.study details+details {border-top:0;margin-top:-16px}
+.study summary {font-weight:600;cursor:pointer;color:var(--ink)}
+.study details p {margin:12px 0}
+.originals {display:grid;grid-template-columns:auto 1fr 1fr;gap:10px 26px}
+@media(max-width:900px) {
+  .study-figure {margin-inline:0;padding:20px 16px}
+}
+@media(max-width:690px) {
+  .study {margin:35px auto 60px;font-size:18px}
+  .study .lede {font-size:1.15em}
+  .study .byline {font-size:12px;gap:8px 14px}
+  .study-figure {margin:28px -3vw;padding:18px 3vw}
+  .figure-heading {font-size:16px;gap:9px}
+  .scores {margin:0 0 10px;gap:9%;font-size:11px}
+  .scores strong {font-size:27px}
+  .scores small {font-size:11px}
+  .walkthrough {display:block}
+  .walkthrough svg {max-width:290px;margin:auto}
+  #write-controls {margin:12px 0 16px}
+  .study-figure button {font-size:12px;padding:8px 6px}
+  .experiment-controls,.signs {gap:9px}
+  .study-figure label {font-size:11px;gap:5px}
+  .key {font-size:12px}
+  #cloud-grid {gap:6px}
+  #cloud-grid>div {padding:6px}
+  #cloud-grid>div>div {display:grid;font-size:14px}
+  #cloud-grid span {font-size:11px}
+  #cloud-grid path {stroke-width:5}
+  .study table {font-size:clamp(11px,3.4vw,14px)}
+  .study th,.study td {padding-inline:2px}
+  .originals {gap:10px;font-size:13px}
+}

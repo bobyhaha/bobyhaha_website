@@ -1,39 +1,18 @@
 <div class="notes">
+  {{ with site.GetPage "/notes/features-in-the-residual-stream" }}
   <article class="essay-row">
     <svg class="essay-art" viewBox="0 0 180 116" fill="none" stroke="currentColor" aria-hidden="true">
-      {{ range $i := seq 0 14 }}
-        <path d="M-5 {{ add 82 $i }} C40 {{ sub 82 (mul $i 5) }} 42 {{ sub 9 $i }} 85 {{ add 44 (mul $i 3) }} S137 {{ sub 142 (mul $i 7) }} 186 {{ sub 24 $i }}" opacity=".78"/>
+      {{ range $i := seq 0 13 }}
+        <path d="M-5 {{ add 87 $i }} C40 {{ sub 82 (mul $i 4) }} 36 {{ sub 1 $i }} 85 {{ add 41 (mul $i 3) }} S140 {{ sub 130 (mul $i 7) }} 186 {{ sub 21 $i }}" opacity=".77"/>
       {{ end }}
-      <path class="trace" pathLength="100" d="M-5 89 C40 47 42 2 85 65 S137 93 186 17"/>
+      <path class="trace" pathLength="100" d="M-5 94 C40 54 36 -6 85 62 S140 81 186 14"/>
     </svg>
-    <h3>Features as Statistics</h3>
-    <div class="when"><time datetime="2026-05-13">May 13</time>–<time datetime="2026-05-14">14, 2026</time></div>
-    <p>A transformer predicting x² can ignore the sign of x. Does its hidden state still remember it?</p>
+    <h3>{{ .Title }}</h3>
+    <div class="when">Apr–May 2026</div>
+    <p>Two functions ignore the sign of a number. Why do the models that learn them treat opposite inputs so differently?</p>
     <div class="reading-links">
-      <a href="{{ "notes/feature_statistics_and_many_pipes.html" | relURL }}"><span>01</span> How features overlap {{ partial "icon.html" "right" }}</a>
-      <a href="{{ "notes/feature_statistics_exp.html" | relURL }}"><span>02</span> Testing four functions {{ partial "icon.html" "right" }}</a>
+      <a href="{{ .RelPermalink }}">Read the interactive essay {{ partial "icon.html" "right" }}</a>
     </div>
   </article>
-  <article class="essay-row">
-    <svg class="essay-art" viewBox="0 0 180 116" fill="none" stroke="currentColor" aria-hidden="true">
-      <path d="M36 34v48m108-48v48M90 12v92" stroke-dasharray="2 3" opacity=".5"/>
-      {{ range $i := seq 0 3 }}
-        <g transform="translate(90 {{ sub 82 (mul $i 16) }})">
-          <path d="M-54 0 0 -22 54 0 0 22Z" class="plane"/>
-          {{ range $j := seq 1 7 }}
-            <path opacity=".38" d="M{{ sub (mul $j 6.75) 54 }} -{{ mul $j 2.75 }}l54 22M{{ sub 54 (mul $j 6.75) }} -{{ mul $j 2.75 }}l-54 22"/>
-          {{ end }}
-        </g>
-      {{ end }}
-      <path d="M90 106V34" stroke-width="1.6"/>
-      <path class="trace" pathLength="100" d="M90 106V34"/>
-      <circle cx="90" cy="34" r="3.5" fill="currentColor"/>
-    </svg>
-    <h3>The Residual Stream</h3>
-    <time class="when" datetime="2026-04-12">Apr 12, 2026</time>
-    <p>What do attention and MLPs add to a token’s representation over two transformer layers?</p>
-    <div class="reading-links">
-      <a href="{{ "notes/residual_stream_transformer_blog.html" | relURL }}">Read the walkthrough {{ partial "icon.html" "right" }}</a>
-    </div>
-  </article>
+  {{ end }}
 </div>

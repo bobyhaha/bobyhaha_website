@@ -1,0 +1,149 @@
+---
+title: "Features in the residual stream"
+date: 2026-05-14
+description: "Two functions ignore the sign of their input. Why do transformers trained on them organize positive and negative numbers so differently?"
+---
+<p class="lede">I gave two small transformers the same reason to ignore a minus sign. Only one of them consistently put opposite numbers next to each other.</p>
+
+<p>One model learned to square a number. The other learned the Gaussian function <i>e</i><sup>−x²</sup>. For either task, changing −2.5 to +2.5 leaves the correct answer alone. How much of that symmetry would I see inside each model?</p>
+
+<p>To check, I stopped each model at the last character of <code>x=-2.500;y=</code>, just before it wrote the answer. I saved the vector at that final equals sign and repeated this for 1,000 inputs. For each input, I looked at its five nearest neighbors in that space. <strong>How often did the same number with the opposite sign make the list?</strong></p>
+
+<figure id="neighbors" class="study-figure">
+  <div class="figure-heading"><small>Fig. 01</small> Opposite signs among five nearest neighbors</div>
+  <div class="scores">
+    <div><span class="key square">Square</span><strong id="sq-count">926</strong> / 1,000<small id="sq-accuracy">85.5% token accuracy</small></div>
+    <div><span class="key gaussian">Gaussian</span><strong id="ga-count">5</strong> / 1,000<small id="ga-accuracy">98.1% token accuracy</small></div>
+  </div>
+  <div id="history" role="img" aria-label="In the square model, the count rises from zero to 926. The Gaussian count stays between zero and six."></div>
+  <div class="experiment-controls" hidden>
+    <label for="step">Training step <output id="step-value" for="step">3,000</output></label>
+    <input type="range" id="step" min="0" max="95" value="95">
+  </div>
+  <figcaption>I count each input separately. If −2.5 lists +2.5, the reverse needn’t hold. Move the slider through the 96 saved checkpoints to see when the two runs diverge.</figcaption>
+</figure>
+
+<p>By step 500, the square model had paired 350 inputs this way. By step 3,000, it had paired 926. The Gaussian model finished at five, even though it predicted individual output tokens more accurately. That gap is why I’m wary of asking where a model stores “the number.” I’d first like to know what a layer can learn from the previous one, and which distinctions survive the trip.</p>
+
+<h2 id="stream">What gets written at the equals sign?</h2>
+<p>At the start, the final equals sign has an embedding and a position. It has a surprising clue already. With this formatting, a negative number takes one more character, so the position alone gives away the sign. But at a fixed position, the equals sign in <code>x=-2.500;y=</code> starts out exactly like the one in <code>x=-1.600;y=</code>. To tell them apart, it needs information from earlier positions.</p>
+
+<p>Each position has a vector that runs through the blocks of the transformer. I think of this <em>residual stream</em> as a shared scratchpad. Every block gets to read what’s there and add an update. To see what addition buys us, imagine we could watch just two coordinates at the equals sign.</p>
+
+<figure class="study-figure" id="writes">
+  <div class="figure-heading"><small>Fig. 02</small> Four writes to one token</div>
+  <div class="walkthrough">
+    <svg viewBox="0 0 300 208" role="img" aria-label="Four successive vector additions. The last update cancels the horizontal component of the preceding update.">
+      <defs>
+        <pattern id="dots" x="28" y="24" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="0.95" cy="0.95" r=".9" fill="currentColor" opacity=".28"/></pattern>
+        <marker id="tip" markerWidth="6" markerHeight="6" refX="5.4" refY="3" orient="auto"><path fill="var(--blue)" d="M0 0 6 3 0 6Z"/></marker>
+      </defs>
+      <rect width="300" height="208" fill="url(#dots)"/>
+      <path d="M28 156L138 134 160 68 270 90 160 24" stroke="var(--quiet)" stroke-dasharray="3 5" opacity=".55" fill="none"/>
+      <g id="updates" stroke="var(--blue)" stroke-width="2.4" marker-end="url(#tip)">
+        <path d="M28 156L138 134"/><path d="M138 134L160 68"/><path d="M160 68L270 90"/><path d="M270 90L160 24"/>
+      </g>
+      <circle cx="28" cy="156" r="4" fill="currentColor"/><text x="22" y="180">start</text>
+      <circle id="token-pos" cx="160" cy="24" r="5" fill="var(--blue)"/>
+    </svg>
+    <div>
+      <div id="write-controls" class="experiment-controls" hidden>
+        <button>Start</button><button>Attn 1</button><button>MLP 1</button><button>Attn 2</button><button>MLP 2</button>
+      </div>
+      <div aria-live="polite"><strong id="write-title">MLP 2 · (−5, +3)</strong>
+      <p id="write-copy">The last write cancels the previous move to the right. The vertical component still changes.</p></div>
+    </div>
+  </div>
+  <figcaption>The arrows are a worked example with invented coordinates. Each grid interval is one unit. Select a step to follow the running sum.</figcaption>
+</figure>
+
+<p>In the pre-normalized transformer I used, a block makes two writes. If <i>R</i> holds the vectors at all positions and <i>N</i> denotes the corresponding layer normalization, the updates are</p>
+<div class="equations"><div>A = R + Attention(N₁(R))</div><div>R′ = A + MLP(N₂(A))</div></div>
+
+<p><strong>Attention moves information between positions.</strong> A head forms a query at the equals sign and compares it with a key at each allowed position. A softmax turns the scaled dot products into weights. The head takes a weighted sum of the value vectors and projects the result back into the stream. A large weight on the minus sign tells you where the head looked. To know what changed at the equals sign, you also need the value and the output projection.</p>
+
+<p><strong>The MLP works at one position at a time.</strong> In a simple feed-forward layer, each row of the first weight matrix scores a pattern. A nonlinearity such as GELU turns that score into a coefficient on a column of the second matrix. This is the sense in which I find the key–value memory analogy useful. A match against a learned pattern determines how much of a learned vector gets added.</p>
+
+<p>One block can move information about a digit to the equals sign. With two blocks, an earlier position can first pick up context about that digit, such as its place relative to the decimal point. Then the next head can use the edited key to decide whether to read it. The same logic gives an induction circuit its two stages. One head can associate a token with its predecessor. A later head can look up what followed a previous occurrence of the current token.</p>
+
+<p>I think of information in this stream as <em>sticky</em>. If the next update is zero, the whole vector survives. A later write can also cancel part of an earlier one, as the last arrow does above. And a downstream layer can simply ignore a direction. All three cases matter when asking what happened to the sign. Layer normalization complicates the bookkeeping further. Each sublayer reads a rescaled version of the state, so the same addition can have different effects in different contexts.</p>
+
+<details><summary>What if layers had more control over what survives?</summary>
+<p>A skip connection gives each layer a convenient way to preserve an earlier state. I wonder how much of the repeated work we see across layers comes from having to edit that same state. Would it help to let a layer choose among earlier states, or give different layers their own spaces and learn how to mix them?</p>
+<p>Two related ideas I’d like to compare are <cite>Attention Residuals</cite>, where a layer can weight earlier outputs, and <cite>Manifold-Constrained Hyper-Connections</cite>, which constrains mixing across streams. I’d measure how long the sign stays readable under each design and what happens to the output if I intervene on it.</p>
+</details>
+
+<h2 id="features">What would count as a feature?</h2>
+<p>Suppose the final state had just two coordinates, <i>h(x)</i> = (x², εx). A readout of the first coordinate gives the exact square. As long as ε is positive, the second coordinate gives the sign perfectly. And the distance between <i>h(x)</i> and <i>h(−x)</i> is only 2ε|x|. I can make the two points arbitrarily close while keeping the sign easy to read.</p>
+
+<p>That example puts a limit on the first plot. <strong>Opposite inputs becoming neighbors tells us about geometry. It leaves open whether the sign can be decoded or whether the model uses it.</strong> Each question calls for its own experiment.</p>
+
+<p>I think of a feature as a statistic the network computes from its input. Even a randomly initialized network computes plenty of statistics. Training rewards computations that help with prediction, and I’m interested in how later layers use what earlier layers extracted. Linear directions are a good place to look because a single row of a weight matrix can read one. Composing many such reads with nonlinear gates can still bend a one-dimensional input into a complicated curve.</p>
+
+<h2 id="experiment">Four functions, four geometries</h2>
+<p>I trained separate small, character-level transformers on the identity, square, sine and Gaussian functions. Each saw decimal strings with three digits after the decimal point. At each checkpoint I swept an evenly spaced grid from approximately −π to π, taking the state after the final layer normalization at the last prompt token. Here are the same 1,000 inputs in each model at step 3,000.</p>
+
+<figure class="study-figure" id="clouds">
+  <div class="figure-heading"><small>Fig. 03</small> The state at the final equals sign</div>
+  <div class="plot-controls experiment-controls" hidden>
+    <div id="projection"><button aria-pressed="true">PCA</button><button aria-pressed="false">UMAP</button></div>
+    <div class="signs"><span class="key square">Negative</span><span class="key gaussian">Positive</span></div>
+  </div>
+  <div id="cloud-grid"></div>
+  <div class="experiment-controls" hidden>
+    <label for="magnitude">Input pair <output for="magnitude" id="pair-value">±2.500</output></label>
+    <input id="magnitude" type="range" min="0" max="499" value="397">
+  </div>
+  <figcaption>The rings mark a pair of opposite inputs. “Neighbors” counts how many of the two points have the other in their top five in the full space. The lines connect their projections. Each panel uses its own axes and scale.</figcaption>
+</figure>
+
+<p>Try the pair near ±2.5. In the square run, each point lists the other among its five closest neighbors. In the Gaussian run, neither does. Switch projections and the distance on the page can change dramatically. The neighbor count stays put because I computed it from the original vectors.</p>
+
+<p>Principal component analysis (PCA) shows the directions with the most variance. UMAP tries to preserve local neighborhoods. The plots above show the first two coordinates of each three-dimensional projection. In the original interactive plots below, I recomputed UMAP at every checkpoint. A cluster drifting left across frames can reflect a change of coordinates.</p>
+
+<div class="result-table">
+<table>
+<caption>Final checkpoint · 3,000 steps</caption>
+<thead><tr><th>Task</th><th>Token<br>accuracy</th><th>Effective<br>dimension</th><th>ρ<sub>x</sub></th><th>ρ<sub>y</sub></th></tr></thead>
+<tbody>
+<tr><th>Identity</th><td>100.0%</td><td>2.87</td><td>0.492</td><td>0.492</td></tr>
+<tr><th>Square</th><td>85.5%</td><td>6.91</td><td>0.223</td><td>0.425</td></tr>
+<tr><th>Sine</th><td>96.5%</td><td>1.40</td><td>0.618</td><td>0.694</td></tr>
+<tr><th>Gaussian</th><td>98.1%</td><td>3.71</td><td>0.449</td><td>0.181</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>For identity, input and output distances agree by definition. For square, distances between hidden states track differences in the answer better than differences in the signed input. Sine compresses particularly well. Its first principal component accounts for 82.8% of the variance, compared with 26.0% for square. Squaring looks simple on paper, yet it has the largest effective dimension here.</p>
+
+<p>I keep coming back to the Gaussian run. Its output distances correlate weakly with hidden distances, even as it gets 98.1% of the test tokens right. One possibility is crowding. Near the tails, many different inputs give nearly identical outputs at three decimal places. An input can have plenty of useful neighbors without its exact opposite making the top five. I’d check that explanation by repeating the comparison at several neighborhood sizes and separating inputs near zero from those in the tails.</p>
+
+<details><summary>How I measured the geometry</summary>
+<p>I used Euclidean distance between the final hidden vectors, excluding the point itself. The original plots store the five nearest inputs for each point. I matched their labels against the sign-reversed grid. At the final square checkpoint, 447 of 500 pairs list each other in both directions. Another 32 pairs match in just one direction, giving 2 × 447 + 32 = 926. For Gaussian the corresponding counts are two and one.</p>
+<p>The two ρ columns are Spearman rank correlations. For 300 evenly sampled grid positions, I compared pairwise hidden distances with absolute differences in input (ρ<sub>x</sub>) or output (ρ<sub>y</sub>). Effective dimension is the participation ratio (Σλ)² / Σλ² for the leading 20 PCA variances. Token accuracy gives credit for each correct target token, so a partly wrong number can earn substantial credit.</p>
+</details>
+
+<details><summary>Explore the eight original 3D plots</summary>
+<p>Each standalone plot is about 26 MB. Hover over a point to inspect the original nearest-neighbor list.</p>
+<div class="originals">
+<span>Identity</span><a href="../../plots/identity/interactive_pca.html">Identity PCA</a><a href="../../plots/identity/interactive_umap.html">Identity UMAP</a>
+<span>Square</span><a href="../../plots/square/interactive_pca.html">Square PCA</a><a href="../../plots/square/interactive_umap.html">Square UMAP</a>
+<span>Sine</span><a href="../../plots/sin/interactive_pca.html">Sine PCA</a><a href="../../plots/sin/interactive_umap.html">Sine UMAP</a>
+<span>Gaussian</span><a href="../../plots/gaussian/interactive_pca.html">Gaussian PCA</a><a href="../../plots/gaussian/interactive_umap.html">Gaussian UMAP</a>
+</div>
+</details>
+
+<h2 id="circuits">One sign, several routes</h2>
+<p>Imagine finding a direction that reliably separates positive and negative prompts. I’d be tempted to call it the sign feature. But the minus character and the position of the equals sign both carry sign information. Different heads could read those clues at different points. A single direction might capture their shared effect, or just one route through the network.</p>
+
+<p>This is what I meant by “many pipes.” If two paths deliver overlapping information, blocking either one alone might have little effect. A weak steering result is ambiguous. The feature could be irrelevant, the intervention could miss it, or another path could compensate. Even a sparse autoencoder that identifies a clean sign feature leaves an important question. Can a later layer still read the sign from the reconstruction error?</p>
+
+<p>I’d start a follow-up run by printing a plus sign on every positive number. That puts the final equals signs at the same position. Then I’d train a linear sign probe at each layer, holding out entire magnitudes so the probe never sees the opposite of a test input during training. To test use, I’d swap candidate activations between opposite inputs and measure the change in output probabilities, first for individual paths and then for groups. Identity gives a useful control because flipping the sign changes its correct answer.</p>
+
+<p>The most interesting case to me would be two paths whose joint intervention changes the prediction even though either intervention alone does very little. That would give me a concrete circuit to trace, from the first read of a character to the last write at the equals sign. The scatterplots tell me where to start looking.</p>
+
+<details><summary>Reading and credits</summary>
+<p>For the residual stream and induction example, see <cite>A Mathematical Framework for Transformer Circuits</cite> (Elhage et al.) and <cite>In-context Learning and Induction Heads</cite> (Olsson et al.). The MLP interpretation draws on Geva et al., <cite>Transformer Feed-Forward Layers Are Key-Value Memories</cite>.</p>
+<p>For overlapping representations and interventions, see Elhage et al., <cite>Toy Models of Superposition</cite>, Conmy et al., <cite>Towards Automated Circuit Discovery for Mechanistic Interpretability</cite>, and Goodfire’s <a href="https://www.goodfire.ai/research/understanding-and-steering-llama-3">Understanding and Steering Llama 3</a>.</p>
+<p>I wrote the original residual stream walkthrough with help from ChatGPT and Claude Sonnet 4.6. Codex helped revise the essay and build the interactive figures. The experiments and plots are from May 2026. The neighbor counts are a later analysis of those saved plots.</p>
+</details>
