@@ -40,14 +40,13 @@
     "slug": "cft",
     "title": "Conformal Field Theory",
     "subject": "Physics",
-    "description": "Philippe Di Francesco, Pierre Mathieu and David Sénéchal.",
-    "publisher": "Springer · 1997",
-    "url": "https://link.springer.com/book/10.1007/978-1-4612-2256-9",
+    "description": "A CFT study guide from the Virasoro algebra to strings and holography.",
     "lines": [
       "Conformal",
       "Field Theory"
     ],
-    "size": 11
+    "size": 11,
+    "pages": 425
   },
   {
     "slug": "manifolds",
