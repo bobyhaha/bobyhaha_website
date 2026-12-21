@@ -1,8 +1,10 @@
----
-title: "Features in the residual stream"
-date: 2026-05-14
-description: "Two functions ignore the sign of their input. Why do transformers trained on them organize positive and negative numbers so differently?"
----
+{{ define "main" }}
+<link rel="stylesheet" href="{{ "design/features.css" | relURL }}">
+<article class="study">
+  <header>
+    <div class="byline"><a href="{{ "notes/" | relURL }}">← Notes</a><span>Baiyu Zhu · April–May 2026</span></div>
+    <h1>{{ .Title }}</h1>
+  </header>
 <p class="lede">I gave two small transformers the same reason to ignore a minus sign. Only one of them consistently put opposite numbers next to each other.</p>
 
 <p>One model learned to square a number. The other learned the Gaussian function <i>e</i><sup>−x²</sup>. For either task, changing −2.5 to +2.5 leaves the correct answer alone. How much of that symmetry would I see inside each model?</p>
@@ -147,3 +149,7 @@ description: "Two functions ignore the sign of their input. Why do transformers 
 <p>For overlapping representations and interventions, see Elhage et al., <cite>Toy Models of Superposition</cite>, Conmy et al., <cite>Towards Automated Circuit Discovery for Mechanistic Interpretability</cite>, and Goodfire’s <a href="https://www.goodfire.ai/research/understanding-and-steering-llama-3">Understanding and Steering Llama 3</a>.</p>
 <p>I wrote the original residual stream walkthrough with help from ChatGPT and Claude Sonnet 4.6. Codex helped revise the essay and build the interactive figures. The experiments and plots are from May 2026. The neighbor counts are a later analysis of those saved plots.</p>
 </details>
+  <a class="study-back" href="{{ "notes/" | relURL }}">← Back to notes</a>
+</article>
+<script defer src="{{ "design/features.js" | relURL }}" data-source="{{ "design/features.json" | relURL }}"></script>
+{{ end }}
