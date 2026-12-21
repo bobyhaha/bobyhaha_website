@@ -1,6 +1,6 @@
 <div class="books">
 {{ range $index, $book := . }}
-  <a id="{{ .slug }}" class="book" data-subject="{{ .subject }}" data-also="{{ .also }}" href="{{ printf "books/%s.pdf" .slug | relURL }}">
+  <a id="{{ .slug }}" class="book" data-subject="{{ .subject }}" data-also="{{ .also }}" href="{{ (.file | default (printf "books/%s.pdf" .slug)) | relURL }}">
     <div class="cover size-{{ .size }}" aria-hidden="true">
       <img src="{{ printf "design/covers/%s.svg" .slug | relURL }}" alt="" width="360" height="480" loading="lazy">
       <small>{{ .subject }} <span>{{ printf "%02d" (add $index 1) }}</span></small>

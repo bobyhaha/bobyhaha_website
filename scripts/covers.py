@@ -227,3 +227,32 @@ parts.append('</g>')
 for x in (97,263):
     dot(x,360,7,"#ffae55")
 finish("cft")
+
+# Random walks meeting a bell curve.
+start("#103f50","#026980")
+for i in range(28):
+    x = 180
+    points = [(x,263)]
+    for step in range(58):
+        x += rng.choice((-7,7))
+        points.append((x,266+step*3))
+    line(points,"#a7edec",1.1,.57)
+for i in range(12):
+    line([(x,458+i*3-95*exp(-((x-180)/78)**2)) for x in range(-4,370,5)],cream,1.6)
+finish("probability-theory")
+
+# A gradient descent trajectory on the contours of a curved valley.
+start("#5a233a","#ab4438")
+for i in range(22):
+    points=[]
+    for j in range(121):
+        a=tau*j/120
+        x=(16+10*i)*cos(a)
+        y=(7+5*i)*sin(a)+.002*x*x-.25*x
+        points.append((196+x,341+y))
+    line(points,"#ffb784",1.2)
+steps=[(49,449),(75,353),(103,408),(127,334),(152,369),(169,336),(181,352),(196,341)]
+line(steps,cream,2.3)
+for x,y in steps:
+    dot(x,y,4,cream)
+finish("deep-learning-theory")

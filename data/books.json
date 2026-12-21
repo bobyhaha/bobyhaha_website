@@ -1,5 +1,33 @@
 [
   {
+    "slug": "probability-theory",
+    "title": "Probability theory",
+    "subject": "Mathematics",
+    "description": "Unofficial 18.675 lecture notes on measure theory, convergence and martingales.",
+    "pages": 403,
+    "lines": [
+      "Probability",
+      "theory"
+    ],
+    "subtitle": "MIT 18.675",
+    "size": 14,
+    "file": "notes/probability-theory.pdf"
+  },
+  {
+    "slug": "deep-learning-theory",
+    "title": "Deep learning theory",
+    "subject": "AI & ML",
+    "description": "Unofficial 18.S995 Quiz 2 companion on feature learning and optimization.",
+    "pages": 299,
+    "lines": [
+      "Deep learning",
+      "theory"
+    ],
+    "subtitle": "MIT 18.S995",
+    "size": 11,
+    "file": "notes/deep-learning-theory.pdf"
+  },
+  {
     "slug": "relativity",
     "title": "Advanced General Relativity",
     "subject": "Physics",
