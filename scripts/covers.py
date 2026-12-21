@@ -1,5 +1,5 @@
 """Rebuild the small, standalone SVG illustrations used by the Books page."""
-from math import cos, sin, exp, pi, tau
+from math import cos, sin, exp, log2, pi, tau
 from pathlib import Path
 from random import Random
 
@@ -256,3 +256,32 @@ line(steps,cream,2.3)
 for x,y in steps:
     dot(x,y,4,cream)
 finish("deep-learning-theory")
+
+# A binary prefix tree under the binary entropy curve.
+start("#211848", "#6046aa")
+for j in range(16):
+    curve = []
+    for k in range(121):
+        p = k/120
+        entropy = -p*log2(p)-(1-p)*log2(1-p) if 0<p<1 else 0
+        curve.append((8+356*p, 482-(238-4.6*j)*entropy))
+    line(curve, "#c3b5ff", 1.35, .83-j*.035)
+
+def branch_point(depth, index):
+    spread = 294
+    return (186+spread*((index+.5)/2**depth-.5), 298+39*depth)
+
+for depth in range(1,5):
+    for k in range(2**depth):
+        parent = branch_point(depth-1,k//2)
+        child = branch_point(depth,k)
+        line([parent,child],cream,1.7,.92)
+for depth in range(5):
+    for k in range(2**depth):
+        dot(*branch_point(depth,k),5-depth*.5,cream)
+code = [branch_point(d,k) for d,k in enumerate([0,1,2,5,11])]
+line(code,"#ffbd51",3.7)
+for point in code:
+    dot(*point,5.4,"#ffbd51")
+dot(186,244,5,"#ffbd51")
+finish("information-theory")

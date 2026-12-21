@@ -1,5 +1,19 @@
 [
   {
+    "slug": "information-theory",
+    "title": "Advanced Information Theory",
+    "subject": "Mathematics",
+    "description": "Entropy, coding, channel capacity and quantum information.",
+    "pages": 666,
+    "also": "AI & ML",
+    "lines": [
+      "Advanced",
+      "Information",
+      "Theory"
+    ],
+    "size": 12
+  },
+  {
     "slug": "probability-theory",
     "title": "Probability theory",
     "subject": "Mathematics",
