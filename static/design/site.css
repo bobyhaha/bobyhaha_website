@@ -224,3 +224,11 @@ footer span {margin-right:auto}
   .parts {font-size:14px}
 }
 @media(max-width:520px) { .series {grid-template-columns:54px 1fr} }
+.course-links {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:30px}
+.course-links a {padding:24px 0;border-bottom:1px solid var(--rule)}
+.course-links span {font:13px var(--mono);color:var(--blue)}
+.course-links h3 {display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.course-links .icon {width:1em}
+.course-links p {font-size:15px;margin-top:5px;color:var(--quiet)}
+.inside .course-links {border-top:1px solid var(--rule)}
+.inside .course-links+.notes {border-top:0}

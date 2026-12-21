@@ -205,3 +205,22 @@ for level,(sky,haze,peak,sun) in enumerate([
         x=rng.randint(0,310)
         path(f'M{x} {rng.randint(415,480)}h{rng.randrange(14,72)}',"none",sun,1.4,.6)
     finish(f"jlpt-n{level}")
+
+# Nodal cubic y² = x²(x + 1) and nearby smooth curves.
+start("#422445","#954768")
+for i in range(-9,13):
+    for sign in (-1,1):
+        points=[]
+        for j in range(230):
+            x = j*.01-1.35
+            square = x*x*(x+1)+i*.023
+            if square>=0:
+                points.append((226+142*x,371+sign*112*square**.5))
+            elif points:
+                line(points,"#f7a285",1.3)
+                points=[]
+        if points:
+            line(points,"#f7a285",1.3)
+line([(226+142*(t*t-1),371+112*t*(t*t-1)) for t in [i/100 for i in range(-145,146)]],cream,3)
+dot(226,371,6,cream)
+finish("algebraic-geometry")
