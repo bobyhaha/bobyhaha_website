@@ -1,5 +1,17 @@
 [
   {
+    "slug": "ads-cft",
+    "title": "AdS/CFT",
+    "subject": "Physics",
+    "description": "A draft course on holography, black holes and the emergence of spacetime from entanglement.",
+    "pages": 449,
+    "lines": [
+      "AdS/CFT"
+    ],
+    "subtitle": "Gauge/Gravity Duality",
+    "size": 16
+  },
+  {
     "slug": "tqft",
     "title": "Topological Quantum Field Theory",
     "subject": "Physics",

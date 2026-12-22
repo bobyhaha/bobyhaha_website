@@ -464,3 +464,40 @@ for depth in range(13):
                     corners.append(project(x+dx,y+dy,z+dz))
                 path("M"+" ".join(f"{u},{v}" for u,v in corners)+"Z",shade,"#693024",1.25)
 finish("commutative-algebra")
+
+# Global AdS cylinder. Geodesics meet the boundary of the disk orthogonally.
+start("#081c41", "#105b90")
+def disk(x, y, height=0):
+    return (186+121*x, 339+46*y+height)
+
+def rim(height, a, b):
+    return [disk(cos(t), sin(t), height) for t in (a+(b-a)*i/100 for i in range(101))]
+
+for side in [-1, 1]:
+    for i in range(13):
+        line(rim(12*i-72,0,side*pi), "#91dcff", 1, .45)
+    for i in range(21):
+        x,y = cos(i*pi/20), side*sin(i*pi/20)
+        line([disk(x,y,-72),disk(x,y,72)], "#91dcff", 1, .58)
+    if side == -1:
+        parts.append('<ellipse cx="186" cy="339" rx="121" ry="46" fill="#113e6d"/>')
+        for i in range(20):
+            t = i*pi/20
+            line([disk(cos(t),sin(t)),disk(-cos(t),-sin(t))],"#8bdcfc",1,.5)
+        for r in [.3,.55,.73,.85,.93,.98]:
+            parts.append(f'<ellipse cx="186" cy="339" rx="{121*r}" ry="{46*r}" fill="none" stroke="#b0ecff" opacity=".75"/>')
+for h in [-72,0,72]:
+    line(rim(h,0,tau),cream,1.8)
+for i in range(16):
+    a = tau*i/16
+    dot(*disk(cos(a),sin(a),-72),2.8,cream)
+angles = [.28+.15*k for k in range(7)]
+for k, angle in enumerate(angles):
+    radius = sin(angle)/cos(angle)
+    arc = [disk(radius*sin(t), radius*cos(t)-1/cos(angle))
+           for t in ((pi/2-angle)*i/40 for i in range(-40,41))]
+    line(arc,"#ffbc54" if k==6 else "#ffe0a0",4 if k==6 else 1.7)
+line(rim(0,-pi/2-angles[-1],-pi/2+angles[-1]),"#ffbc54",4)
+for p in [arc[0], arc[-1]]:
+    dot(*p,5.6,cream)
+finish("ads-cft")
