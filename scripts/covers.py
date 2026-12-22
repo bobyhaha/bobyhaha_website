@@ -375,3 +375,92 @@ line(triangle+[triangle[0]],"#ffc766",3.4)
 for p in vertices:
     dot(*p,5.5,"#ffc766" if p in triangle else cream)
 finish("graph-theory")
+
+# Trefoil in a knot diagram. Draw the overcrossings last.
+start("#23194c", "#754395")
+def trefoil(t):
+    return (187+40*(sin(t)+2*sin(2*t)), 334-40*(cos(t)-2*cos(2*t)))
+
+for i in (1, 3, 5, 0, 2, 4):
+    strand = [trefoil((i+k/80)*pi/3) for k in range(81)]
+    for weight, color in [(37,"#40205e"),(30,"#ffe6ab"),(26,"#ba6281"),
+                          (22,"#ffd58b"),(17,"#ad416a"),(13,"#ffad76"),
+                          (8,"#ab3d60"),(4,cream)]:
+        line(strand,color,weight)
+finish("tqft")
+
+# Stereographic projection of a family of Hopf fibres on a Clifford torus.
+start("#073946", "#117c85")
+for k in range(28):
+    points = []
+    for j in range(97):
+        u, v = tau*j/96, tau*(j/96+k/28)
+        x, y, z = .8*cos(u), .8*sin(u), .6*cos(v)
+        scale = 69/(1-.6*sin(v))
+        points.append((186+scale*x,346+scale*(.79*y+.6131*z)))
+    line(points, "#ffcb67" if k%7==0 else "#adf9ed", 3 if k%7==0 else 1.3, .9)
+finish("algebraic-topology")
+
+# Ising spin domains on a periodic square lattice near criticality.
+start("#592138", "#ab4231")
+spin_rng = Random(179)
+n = 52
+spins = [spin_rng.choice([-1,1]) for _ in range(n*n)]
+for _ in range(85*n*n):
+    i = spin_rng.randrange(n*n)
+    row, col = divmod(i,n)
+    neighbors = (spins[(i+n)%(n*n)] + spins[i-n] +
+                 spins[row*n+(col+1)%n] + spins[row*n+(col-1)%n])
+    if spin_rng.random() < exp(-.88137*spins[i]*neighbors):
+        spins[i] *= -1
+for row in range(36):
+    for col in range(n):
+        color = "#ffda80" if spins[row*n+col]>0 else "#70233a"
+        dot(2+col*7,237+row*7,3.05,color,min(1,(row+1)/5))
+finish("statistical-physics")
+
+# Processor package, fan-out traces and a floorplan of the die.
+start("#12234a", "#295ea4")
+parts.append('<g transform="translate(24 37) scale(.87)">')
+for side in range(4):
+    parts.append(f'<g transform="rotate({90*side} 185 351)">')
+    for pin in range(-7,8):
+        x = 185+pin*9
+        end = x+pin*8
+        y = 241-abs(pin)*3
+        color = "#ffbd67" if pin%4==0 else "#8fdcff"
+        line([(x,277),(x,267),(end,267-abs(pin)*8),(end,min(y,262-abs(pin)*8))],color,1.65)
+        dot(end,min(y,262-abs(pin)*8),3.5,color)
+        line([(x,269),(x,285)],cream,4)
+    parts.append('</g>')
+path("M111 277h148v148H111Z","#0a2451","#9fddff",2)
+path("M122 288h126v126H122Z","#225b92",cream,1.5)
+for y in [295,352]:
+    for x in [129,186]:
+        path(f"M{x} {y}h54v54h-54Z", "#143968","#77d8fc",1.3)
+        for j in range(6):
+            line([(x+5,y+6+4*j),(x+29,y+6+4*j)],"#9bdaff",1.8)
+        path(f"M{x+34} {y+5}h15v44h-15Z","#f1a452")
+        path(f"M{x+5} {y+32}h24v17h-24Z","#59bada")
+parts.append('</g>')
+finish("from-bits-to-processors")
+
+# A staircase of standard monomials in three variables.
+start("#3d2928", "#aa6639")
+def project(x,y,z):
+    return (187+21*(x-y),339+10*(x+y)-22*z)
+
+for depth in range(13):
+    for x in range(7):
+        y = depth-x
+        if not 0 <= y < 7:
+            continue
+        for z in range(max(0,6-(x+2*y)//3)):
+            for face, shade in [("x","#a73f2b"),("y","#ec9851"),("z","#ffdb8e")]:
+                corners = []
+                for a,b in [(0,0),(1,0),(1,1),(0,1)]:
+                    offsets = {"x":(1,a,b),"y":(a,1,b),"z":(a,b,1)}
+                    dx,dy,dz = offsets[face]
+                    corners.append(project(x+dx,y+dy,z+dz))
+                path("M"+" ".join(f"{u},{v}" for u,v in corners)+"Z",shade,"#693024",1.25)
+finish("commutative-algebra")

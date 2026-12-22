@@ -1,5 +1,68 @@
 [
   {
+    "slug": "tqft",
+    "title": "Topological Quantum Field Theory",
+    "subject": "Physics",
+    "description": "Cobordisms, knot invariants, anyons and topological matter in TQFT.",
+    "pages": 572,
+    "lines": [
+      "Topological",
+      "Quantum",
+      "Field Theory"
+    ],
+    "size": 11,
+    "also": "Mathematics"
+  },
+  {
+    "slug": "algebraic-topology",
+    "title": "Algebraic Topology",
+    "subject": "Mathematics",
+    "description": "Homology, homotopy, spectral sequences and K-theory.",
+    "pages": 518,
+    "lines": [
+      "Algebraic",
+      "Topology"
+    ],
+    "size": 14
+  },
+  {
+    "slug": "statistical-physics",
+    "title": "Statistical Physics and Statistical Field Theory",
+    "subject": "Physics",
+    "description": "From the Ising model to critical phenomena and the renormalization group.",
+    "pages": 533,
+    "lines": [
+      "Statistical Physics",
+      "and Statistical",
+      "Field Theory"
+    ],
+    "size": 10
+  },
+  {
+    "slug": "from-bits-to-processors",
+    "title": "From Bits to Processors",
+    "subject": "Programming",
+    "description": "C, RISC-V and CPU design. An unofficial companion to MIT 6.1903 and 6.191.",
+    "pages": 540,
+    "lines": [
+      "From Bits",
+      "to Processors"
+    ],
+    "size": 12
+  },
+  {
+    "slug": "commutative-algebra",
+    "title": "Commutative Algebra",
+    "subject": "Mathematics",
+    "description": "Rings, modules, dimension theory and homological methods.",
+    "pages": 517,
+    "lines": [
+      "Commutative",
+      "Algebra"
+    ],
+    "size": 12
+  },
+  {
     "slug": "reinforcement-learning-theory",
     "title": "Reinforcement Learning Theory",
     "subject": "AI & ML",
