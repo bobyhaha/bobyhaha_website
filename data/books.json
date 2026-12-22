@@ -1,5 +1,17 @@
 [
   {
+    "slug": "riemannian-geometry",
+    "title": "Riemannian Geometry",
+    "subject": "Mathematics",
+    "description": "Geodesics, curvature, comparison theorems and Ricci flow.",
+    "pages": 579,
+    "lines": [
+      "Riemannian",
+      "Geometry"
+    ],
+    "size": 14
+  },
+  {
     "slug": "information-theory",
     "title": "Advanced Information Theory",
     "subject": "Mathematics",

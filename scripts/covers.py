@@ -285,3 +285,29 @@ for point in code:
     dot(*point,5.4,"#ffbd51")
 dot(186,244,5,"#ffbd51")
 finish("information-theory")
+
+# Geodesics through ideal points on the Poincaré disk.
+start("#073938", "#047667")
+cx, cy, radius = 189, 342, 120
+dot(cx, cy, radius, "#092c35", .63)
+
+def ideal_point(k):
+    angle = k*tau/18 - pi/2
+    return (cx+radius*cos(angle), cy+radius*sin(angle))
+
+def geodesic(k, span, color, width, opacity):
+    x,y = ideal_point(k)
+    u,v = ideal_point(k+span)
+    a = span*pi/18
+    r = radius*sin(a)/cos(a)
+    path(f"M{x:.3f} {y:.3f} A{r:.3f} {r:.3f} 0 0 0 {u:.3f} {v:.3f}",
+         "none",color,width,opacity)
+
+for k in range(18):
+    for span in (1,2,3,4,6,8):
+        geodesic(k,span,"#9cf8db",1.2,.75 if span<4 else .54)
+parts.append(f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{cream}" stroke-width="1.9"/>')
+for k in range(0,18,6):
+    geodesic(k,6,"#ffd07c",3.5,1)
+    dot(*ideal_point(k),5,"#ffd07c")
+finish("riemannian-geometry")
