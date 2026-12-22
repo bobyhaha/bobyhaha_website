@@ -1,5 +1,54 @@
 [
   {
+    "slug": "reinforcement-learning-theory",
+    "title": "Reinforcement Learning Theory",
+    "subject": "AI & ML",
+    "description": "Bandits, regret bounds, policy optimization and offline RL.",
+    "pages": 506,
+    "lines": [
+      "Reinforcement",
+      "Learning Theory"
+    ],
+    "size": 11
+  },
+  {
+    "slug": "computational-complexity",
+    "title": "Computational Complexity",
+    "subject": "Mathematics",
+    "description": "Complexity classes, interactive proofs and circuit lower bounds.",
+    "pages": 504,
+    "lines": [
+      "Computational",
+      "Complexity"
+    ],
+    "size": 12
+  },
+  {
+    "slug": "gauge-theory",
+    "title": "Gauge Theory",
+    "subject": "Physics",
+    "description": "Solitons, instantons, confinement and duality in gauge fields.",
+    "pages": 502,
+    "lines": [
+      "Gauge",
+      "Theory"
+    ],
+    "size": 16
+  },
+  {
+    "slug": "graph-theory",
+    "title": "Graph Theory and Additive Combinatorics",
+    "subject": "Mathematics",
+    "description": "Ramsey theory, spectral methods, sumsets and Fourier analysis.",
+    "pages": 503,
+    "lines": [
+      "Graph Theory",
+      "and Additive",
+      "Combinatorics"
+    ],
+    "size": 11
+  },
+  {
     "slug": "riemannian-geometry",
     "title": "Riemannian Geometry",
     "subject": "Mathematics",

@@ -311,3 +311,67 @@ for k in range(0,18,6):
     geodesic(k,6,"#ffd07c",3.5,1)
     dot(*ideal_point(k),5,"#ffd07c")
 finish("riemannian-geometry")
+
+# Successive confidence ellipses around an estimated reward parameter.
+start("#48203d", "#ae3c43")
+for i in range(23):
+    t = i/22
+    x, y = 224-67*t*t, 318+51*t*t
+    rx, ry = 18+176*t, 10+82*t
+    angle = -48+30*t
+    parts.append(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" transform="rotate({angle:.1f} {x:.1f} {y:.1f})" fill="none" stroke="#ffc99e" stroke-width="1.4" opacity=".78"/>')
+path("M10 461 Q113 278 354 232",stroke=cream,width=2.5)
+line([(10,461),(354,232)],"#ffab56",2)
+path("M10 461 C38 368 90 357 354 341",stroke=cream,width=2.5)
+dot(224,318,6,"#ffcd65")
+finish("reinforcement-learning-theory")
+
+# A layered circuit with one highlighted path from input to output.
+start("#083c45", "#127969")
+widths = [12,10,8,6,4,2,1]
+def gate(row, k):
+    return (188+(k-(widths[row]-1)/2)*25, 451-row*37)
+
+for row, n in enumerate(widths[1:],1):
+    for k in range(n):
+        for j in range(widths[row-1]-n+1):
+            line([gate(row-1,k+j),gate(row,k)],"#a5f5e4",1.6,.73)
+route = [gate(i,j) for i,j in enumerate([2,2,0,0,0,0,0])]
+line(route,"#ffc267",3.4)
+for row, n in enumerate(widths):
+    for k in range(n):
+        point = gate(row,k)
+        dot(*point,6,"#083c45")
+        dot(*point,4.7 if point in route else 3.6,"#ffc267" if point in route else cream)
+finish("computational-complexity")
+
+# A Wilson loop enclosing a patch of a tilted lattice.
+start("#102352", "#205ab2")
+def lattice(i,j):
+    return (188+23*(i-j), 383+10*i+13*j)
+
+for k in range(-6,7):
+    for edge in [(lattice(k,-7),lattice(k,7)),(lattice(-7,k),lattice(7,k))]:
+        line(edge,"#8dd9ff",1.25,.8)
+    for m in range(-6,7):
+        dot(*lattice(k,m),2.2,"#b8e7ff")
+loop=[lattice(i,j) for i,j in [(-3,-2),(3,-2),(3,2),(-3,2)]]
+path("M"+" ".join(f"{x},{y}" for x,y in loop)+"Z",fill="#ffcc75",opacity=.23)
+line(loop+[loop[0]],"#ffcf6d",4.2)
+for point in loop:
+    dot(*point,5.5,cream)
+finish("gauge-theory")
+
+# The Paley graph on 17 vertices, with one triangle picked out.
+start("#3a2458", "#805192")
+vertices = [(188+111*sin(k*tau/17),348-111*cos(k*tau/17)) for k in range(17)]
+squares = {k*k%17 for k in range(1,17)}
+for i, p in enumerate(vertices):
+    for j in range(i):
+        if (i-j)%17 in squares:
+            line([p,vertices[j]],"#f0cbff",1.35,.74)
+triangle = [vertices[i] for i in (0,4,8)]
+line(triangle+[triangle[0]],"#ffc766",3.4)
+for p in vertices:
+    dot(*p,5.5,"#ffc766" if p in triangle else cream)
+finish("graph-theory")
