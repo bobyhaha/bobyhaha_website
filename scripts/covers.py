@@ -576,3 +576,39 @@ for i in range(17):
     if i%4 == 0:
         dot(51+133*a,345,4.8 if i == 12 else 3.2,cream)
 finish("algebraic-geometry")
+
+# Brownian motion with a pair of square-root envelopes.
+start("#104442", "#09776c")
+walks = Random(581)
+for sign in (-1, 1):
+    line([(25+2*i,345+sign*8*i**.5) for i in range(171)], "#94e4ce", 1.4, .8)
+for n in range(29):
+    pts = [(25, 345)]
+    for i in range(1, 171):
+        pts.append((25+2*i, pts[-1][1] + walks.gauss(0, 3.9)))
+    line(pts, "#ffbc65" if n==28 else (cream if n%3 else "#71eddb"),
+         3.7 if n==28 else 1.25, 1 if n==28 else .56)
+dot(25,345,5.5,cream)
+finish("probability-and-stochastic-calculus")
+
+# Hofstadter butterfly. Count eigenvalues below each energy by the
+# signs of the pivots in the tridiagonal Harper Hamiltonian.
+start("#261939", "#542553")
+for i in range(91):
+    potential = [2*cos(tau*i*j/180) for j in range(120)]
+    prev = 0
+    bands = [[], []]
+    for k in range(137):
+        energy = -4 + 8*k/136
+        count, pivot = 0, 1e20
+        for h in potential:
+            pivot = h-energy-1/(pivot if abs(pivot)>1e-10 else 1e-10)
+            count += pivot < 0
+        if count > prev:
+            for x in {2*i,360-2*i}:
+                bands[int(count-prev>1)].append(f"M{x-1.1:.1f} {353-28*energy:.1f}h2.2")
+        prev = count
+    for band, color in zip(bands, ["#b29acf", "#ffb07c"]):
+        if band:
+            path("".join(band),stroke=color,width=1.9)
+finish("fields-of-quantum-matter")

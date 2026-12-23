@@ -1,5 +1,43 @@
 [
   {
+    "slug": "quantum-field-theory",
+    "title": "Quantum Field Theory",
+    "subject": "Physics",
+    "description": "Expanded edition with worked solutions and new chapters on spin geometry, characteristic classes and the Atiyah–Singer index theorem.",
+    "pages": 2046,
+    "lines": [
+      "Quantum",
+      "Field Theory"
+    ],
+    "size": 14
+  },
+  {
+    "slug": "probability-and-stochastic-calculus",
+    "title": "Probability and Stochastic Calculus",
+    "subject": "Mathematics",
+    "description": "From measure and conditional expectation to Brownian motion, Itô integration and stochastic differential equations.",
+    "pages": 581,
+    "lines": [
+      "Probability and",
+      "Stochastic",
+      "Calculus"
+    ],
+    "size": 12
+  },
+  {
+    "slug": "fields-of-quantum-matter",
+    "title": "Fields of Quantum Matter",
+    "subject": "Physics",
+    "description": "A graduate course in condensed matter field theory, from superconductivity and the quantum Hall effect to anyons and topological order.",
+    "pages": 600,
+    "lines": [
+      "Fields of",
+      "Quantum",
+      "Matter"
+    ],
+    "size": 14
+  },
+  {
     "slug": "algebraic-geometry",
     "title": "Algebraic Geometry",
     "subject": "Mathematics",
@@ -47,18 +85,6 @@
     "lines": [
       "The Craft",
       "of Fast Code"
-    ],
-    "size": 14
-  },
-  {
-    "slug": "quantum-field-theory",
-    "title": "Quantum Field Theory",
-    "subject": "Physics",
-    "description": "An 18-part QFT course covering gauge fields, renormalization, supersymmetry and scattering amplitudes.",
-    "pages": 1716,
-    "lines": [
-      "Quantum",
-      "Field Theory"
     ],
     "size": 14
   },
