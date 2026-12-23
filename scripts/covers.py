@@ -501,3 +501,63 @@ line(rim(0,-pi/2-angles[-1],-pi/2+angles[-1]),"#ffbc54",4)
 for p in [arc[0], arc[-1]]:
     dot(*p,5.6,cream)
 finish("ads-cft")
+
+# A smooth activation and its quantized approximation over a dot grid.
+start("#153543", "#10796e")
+for row in range(11):
+    for col in range(15):
+        dot(34+22*col,228+22*row,2,"#9ee8da",.55)
+def activation(x):
+    return 448-220/(1+exp(-(x-188)/32))
+
+samples = []
+for col in range(15):
+    x = 34+22*col
+    y = 228+22*round((activation(x)-228)/22)
+    samples.extend([(x-11,y),(x+11,y)])
+    line([(x,448),(x,y)],"#9ee8da",8,.24)
+line(samples,"#ffc753",4)
+line([(x,activation(x)) for x in range(23,354,3)],cream,2.5)
+for x,y in samples[1:-1:2]:
+    dot(x,y,4.2,"#ffc753")
+
+finish("tinyml")
+
+# Parallel strands fork into 16 lanes and rejoin at a synchronization point.
+start("#30204c", "#804272")
+for direction in [-1,1]:
+    for level in range(4):
+        n = 2**level
+        x = 185+direction*(155-level*33)
+        for i in range(n):
+            y = 344+244*((i+.5)/n-.5)
+            for sign in [-1,1]:
+                y2 = y+sign*61/n
+                path(f"M{x} {y} h{direction*-8} l{direction*-18} {y2-y} h{direction*-7}",
+                     stroke="#ffcb77" if i==0 and sign==-1 else "#edbeed",width=2.5)
+            dot(x,y,4.8,cream)
+for i in range(16):
+    y = 344+244*((i+.5)/16-.5)
+    line([(162,y),(208,y)],"#ffcb77" if i==0 else "#edbeed",2.5)
+    for x in [162,208]:
+        dot(x,y,3.6,cream)
+    dot(170+30*((i*7)%16)/15,y,4,"#ffbc69")
+finish("fast-code")
+
+# Two-loop vacuum diagram above a fluctuating field.
+start("#13264a", "#255db0")
+for row in range(20):
+    points = []
+    for x in range(-5,371,3):
+        y = 376+row*6+16*sin(x/34+row*.32)+8*cos(x/17-row*.43)
+        points.append((x,y))
+    line(points,"#81c6ff",1.4,.85)
+for r in (70,76,82):
+    parts.append(f'<circle cx="187" cy="302" r="{r}" fill="none" stroke="{cream}" stroke-width="{2.5 if r==76 else 1}" opacity=".87"/>')
+for x, y, direction in [(187,226,1),(187,378,-1)]:
+    path(f"M{x+direction*12} {y}l{-direction*22} -9v18Z",cream)
+line([(111+152*i/192,302+11*sin(tau*i/24)) for i in range(193)],"#ffbe56",3.4)
+for x in [111,263]:
+    dot(x,302,7,"#ffbe56")
+    dot(x,302,3,cream)
+finish("quantum-field-theory")

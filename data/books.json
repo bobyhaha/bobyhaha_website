@@ -1,5 +1,56 @@
 [
   {
+    "slug": "tinyml",
+    "title": "Small Models, Tiny Machines",
+    "subject": "AI & ML",
+    "also": "Programming",
+    "description": "TinyML, quantization and on-device training. An unofficial companion to MIT 6.5940.",
+    "pages": 610,
+    "lines": [
+      "Small Models,",
+      "Tiny Machines"
+    ],
+    "size": 12
+  },
+  {
+    "slug": "manifolds",
+    "title": "Smooth Manifolds, Lie Groups and Lie Algebras",
+    "subject": "Mathematics",
+    "description": "Revised edition with expanded proofs, worked examples and solutions to exercises on manifolds and Lie theory.",
+    "pages": 502,
+    "also": "Physics",
+    "lines": [
+      "Smooth Manifolds,",
+      "Lie Groups and",
+      "Lie Algebras"
+    ],
+    "size": 9
+  },
+  {
+    "slug": "fast-code",
+    "title": "The Craft of Fast Code",
+    "subject": "Programming",
+    "description": "An unofficial MIT 6.106 companion on profiling, vectorization, caches and parallel programming.",
+    "pages": 998,
+    "lines": [
+      "The Craft",
+      "of Fast Code"
+    ],
+    "size": 14
+  },
+  {
+    "slug": "quantum-field-theory",
+    "title": "Quantum Field Theory",
+    "subject": "Physics",
+    "description": "An 18-part QFT course covering gauge fields, renormalization, supersymmetry and scattering amplitudes.",
+    "pages": 1716,
+    "lines": [
+      "Quantum",
+      "Field Theory"
+    ],
+    "size": 14
+  },
+  {
     "slug": "ads-cft",
     "title": "AdS/CFT",
     "subject": "Physics",
@@ -225,20 +276,6 @@
     ],
     "size": 11,
     "pages": 425
-  },
-  {
-    "slug": "manifolds",
-    "title": "Smooth Manifolds, Lie Groups and Lie Algebras",
-    "subject": "Mathematics",
-    "description": "Geometry, symmetry and representation theory in mathematical physics.",
-    "pages": 459,
-    "also": "Physics",
-    "lines": [
-      "Smooth Manifolds,",
-      "Lie Groups and",
-      "Lie Algebras"
-    ],
-    "size": 9
   },
   {
     "slug": "state",
