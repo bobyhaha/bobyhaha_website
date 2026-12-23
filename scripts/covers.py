@@ -561,3 +561,18 @@ for x in [111,263]:
     dot(x,302,7,"#ffbe56")
     dot(x,302,3,cream)
 finish("quantum-field-theory")
+
+# The family (t², t³ − at) on the book's title page, from a cusp to nodal cubics.
+start("#432043", "#a74062")
+for i in range(17):
+    a = i / 10
+    points = []
+    for j in range(-175,176):
+        t = j/100
+        x, y = 51+133*t*t, 345+122*t*(t*t-a)
+        if 219 <= y <= 471:
+            points.append((x,y))
+    line(points,cream if i == 12 else "#ffb78f",3.8 if i == 12 else 1.6,.95)
+    if i%4 == 0:
+        dot(51+133*a,345,4.8 if i == 12 else 3.2,cream)
+finish("algebraic-geometry")

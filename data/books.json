@@ -1,5 +1,17 @@
 [
   {
+    "slug": "algebraic-geometry",
+    "title": "Algebraic Geometry",
+    "subject": "Mathematics",
+    "description": "From double points and schemes to the group law on a cubic, with worked examples and exercises.",
+    "pages": 516,
+    "lines": [
+      "Algebraic",
+      "Geometry"
+    ],
+    "size": 14
+  },
+  {
     "slug": "tinyml",
     "title": "Small Models, Tiny Machines",
     "subject": "AI & ML",
