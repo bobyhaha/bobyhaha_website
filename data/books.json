@@ -1,9 +1,48 @@
 [
   {
+    "slug": "strings",
+    "title": "String Theory",
+    "subject": "Physics",
+    "description": "Second edition with 14 parts on worldsheet dynamics, D-branes, compactification, holography and quantum gravity.",
+    "pages": 1004,
+    "lines": [
+      "String",
+      "Theory"
+    ],
+    "size": 16
+  },
+  {
+    "slug": "ml-systems",
+    "title": "The Machinery of Large Models",
+    "subject": "AI & ML",
+    "also": "Programming",
+    "description": "LLM infrastructure from GPU kernels to distributed training, inference scheduling and the cost of running a fleet.",
+    "pages": 524,
+    "lines": [
+      "The Machinery",
+      "of Large Models"
+    ],
+    "size": 11
+  },
+  {
+    "slug": "functional-analysis-and-pde",
+    "title": "Functional Analysis and Partial Differential Equations",
+    "subject": "Mathematics",
+    "description": "From operators and Sobolev spaces to elliptic equations, nonlinear evolution and the Navier–Stokes equations.",
+    "pages": 551,
+    "lines": [
+      "Functional",
+      "Analysis and",
+      "Partial Differential",
+      "Equations"
+    ],
+    "size": 9
+  },
+  {
     "slug": "quantum-field-theory",
     "title": "Quantum Field Theory",
     "subject": "Physics",
-    "description": "Expanded edition with worked solutions and new chapters on spin geometry, characteristic classes and the Atiyah–Singer index theorem.",
+    "description": "A 19-part QFT course with worked solutions, from perturbation theory to gauge fields, scattering and the Atiyah–Singer index theorem.",
     "pages": 2046,
     "lines": [
       "Quantum",
@@ -242,7 +281,7 @@
     "slug": "probability-theory",
     "title": "Probability theory",
     "subject": "Mathematics",
-    "description": "Unofficial 18.675 lecture notes on measure theory, convergence and martingales.",
+    "description": "Unofficial MIT 18.675 lecture notes with proofs and solved exercises on convergence, the central limit theorem and martingales.",
     "pages": 403,
     "lines": [
       "Probability",
@@ -279,31 +318,6 @@
     "size": 9
   },
   {
-    "slug": "strings",
-    "title": "String Theory",
-    "subject": "Physics",
-    "description": "From classical strings to D-branes, compactification and holography.",
-    "pages": 512,
-    "lines": [
-      "String",
-      "Theory"
-    ],
-    "size": 16
-  },
-  {
-    "slug": "qft",
-    "title": "Advanced Quantum Field Theory",
-    "subject": "Physics",
-    "description": "A detailed QFT course on renormalization, gauge dynamics and scattering.",
-    "pages": 510,
-    "lines": [
-      "Advanced",
-      "Quantum",
-      "Field Theory"
-    ],
-    "size": 11
-  },
-  {
     "slug": "cft",
     "title": "Conformal Field Theory",
     "subject": "Physics",
@@ -319,7 +333,7 @@
     "slug": "state",
     "title": "State, Information and Control",
     "subject": "AI & ML",
-    "description": "A mathematical approach to reinforcement learning and agent state.",
+    "description": "What must an agent remember? A study of sufficient statistics, state abstraction and partial observability in reinforcement learning.",
     "pages": 509,
     "lines": [
       "State, Information",
@@ -377,22 +391,10 @@
     "size": 9
   },
   {
-    "slug": "infrastructure",
-    "title": "LLM Infrastructure",
-    "subject": "AI & ML",
-    "description": "From silicon to serving, with kernels, distributed training and inference.",
-    "pages": 230,
-    "lines": [
-      "LLM",
-      "Infrastructure"
-    ],
-    "size": 11
-  },
-  {
     "slug": "training",
     "title": "Training Large-Scale RL",
     "subject": "AI & ML",
-    "description": "From policy gradients to distributed training systems for language models.",
+    "description": "A guide to RL for language models, from PPO and GRPO to rollout engines, weight synchronization and distributed training.",
     "pages": 114,
     "lines": [
       "Training",
@@ -404,7 +406,7 @@
     "slug": "python-ml",
     "title": "Python for Machine Learning",
     "subject": "Programming",
-    "description": "Python internals and the libraries behind the machine learning stack.",
+    "description": "Python for ML research, with examples in PyTorch, JAX, data processing, model evaluation and inference.",
     "pages": 510,
     "lines": [
       "Python for",

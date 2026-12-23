@@ -51,29 +51,20 @@ for k in range(40):
     line([(209+r*cos(a),464-132*(1-exp(-r/46))+.29*r*sin(a)) for r in range(14,342,8)],"#98d6ff",.95)
 finish("relativity")
 
-# Strings sweeping out a world sheet
-start("#50225d","#ce5375")
+# A closed string splitting into two, drawn as sections of a worldsheet.
+# The two branches of the complex square root give Cassini ovals.
+start("#37163f","#a83e65")
 stars(56)
-dot(286,261,39,"#ffad70")
-for k in range(58):
-    u=k/57
-    path(f'M-10 {248+203*u:.1f} C112 {95+492*u:.1f} 223 {600-405*u:.1f} 380 {289+149*u:.1f}',"none",cream if k%6==0 else "#ffaf97",1.45,.9)
-for i in range(10):
-    parts.append(f'<ellipse cx="171" cy="362" rx="{68+i*2}" ry="{19+i}" transform="rotate({-40+i*3} 171 362)" fill="none" stroke="#fff0cb" stroke-width="1.2"/>')
+for k in range(45):
+    level = 2.05 - 1.84*k/44
+    for sign in (-1, 1):
+        points = []
+        for j in range(-64, 65):
+            t = pi*j/64
+            z = sign * complex(1 + level*cos(t), level*sin(t))**.5
+            points.append((188 + 92*z.real, 254 + k*4.4 + 37*z.imag))
+        line(points, cream if k%7 == 0 else "#ffab84", 2 if k%7 == 0 else 1.15, .94)
 finish("strings")
-
-# Field excitations
-start("#104c48","#11363f")
-for k in range(34):
-    y=282+k*6.5
-    pts=[]
-    for x in range(-4,369,5):
-        z=80*exp(-((x-110)/36)**2-((k-8)/5)**2)+100*exp(-((x-254)/45)**2-((k-19)/5)**2)
-        pts.append((x,y-z+8*sin(x*.035+k*.33)))
-    path('M-4 500L'+' '.join(f'{x},{a:.1f}' for x,a in pts)+'L370 500Z','#0d4142','#85e1cb' if k%5 else cream,1.55)
-dot(111,186,9,"#ffae61")
-dot(254,281,9,"#ffae61")
-finish("qft")
 
 # Linked torus sections
 start("#954027","#bf5a32")
@@ -133,16 +124,40 @@ for layer in layers:
     for p in layer: dot(*p,6.5,cream if p[1]<390 else "#ffb374")
 finish("frontier")
 
-def cube(x,y,s,c):
-    path(f'M{x} {y}l{s} {-s/2} {s} {s/2} {-s} {s/2}Z',c)
-    path(f'M{x} {y}l{s} {s/2}v{s}l{-s} {-s/2}Z',c,opacity=.52)
-    path(f'M{x+s} {y+s/2}l{s} {-s/2}v{s}l{-s} {s/2}Z',c,opacity=.8)
-start("#1c323e","#0e222c")
-for i in range(7):
-    for j in range(7):
-        height=(i*13+j*7+i*j)%4
-        cube(150+(i-j)*32,310+(i+j)*16-height*19,30,"#f29b65" if height==3 else "#88caba")
-finish("infrastructure")
+# A two-tier switch network feeding four groups of accelerators.
+start("#112853","#203d81")
+spines = [(86+66*i, 226) for i in range(4)]
+leaves = [(49+39*i, 313) for i in range(8)]
+for i, a in enumerate(spines):
+    for j, b in enumerate(leaves):
+        line([a,b], "#89bcff", 1.35, .76)
+for j, (x,y) in enumerate(leaves):
+    for i in range(4):
+        X = x + (i-1.5)*9
+        line([(x,y),(X,351),(X,383)], "#89bcff", 1.1)
+        for k in range(6):
+            path(f"M{X-3.5} {385+13*k}h7v10h-7Z", "#80ccea" if j!=5 else "#ffb968", opacity=1-.08*k)
+for j in (1,5):
+    line([leaves[j], spines[2]], "#ffbd6c", 3)
+for x,y in spines+leaves:
+    path(f"M{x-14} {y-7}h28v14h-28Z", "#193561", cream, 1.5)
+    for dx in (-7,0,7):
+        dot(x+dx, y, 1.9, "#ffd391")
+finish("ml-systems")
+
+# A superposition of two degenerate Laplacian eigenmodes on a square.
+start("#103836","#1b6860")
+for row in range(55):
+    v = row/54
+    pts = []
+    for j in range(91):
+        u = j/90
+        h = sin(3*pi*u)*sin(2*pi*v) - .7*sin(2*pi*u)*sin(3*pi*v)
+        pts.append((360*u, 282+195*v-42*h))
+    outline = "M" + " ".join(f"{x:.1f},{y:.1f}" for x,y in pts)
+    path(outline+"L360 490H0Z","#0e4645")
+    path(outline,stroke=cream if row%6==0 else "#7ce3c0",width=1.8 if row%6==0 else 1.1)
+finish("functional-analysis-and-pde")
 
 start("#8d3d22","#e18443")
 for i in range(24):
