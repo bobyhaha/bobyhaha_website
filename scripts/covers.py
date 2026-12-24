@@ -627,3 +627,55 @@ for i in range(91):
         if band:
             path("".join(band),stroke=color,width=1.9)
 finish("fields-of-quantum-matter")
+
+# Gaussian primes in a disk, with circles of equal norm.
+start("#11293e", "#17596b")
+cx, cy, unit = 186, 339, 7.85
+for r in (5, 9, 13, 17):
+    parts.append(f'<circle cx="{cx}" cy="{cy}" r="{r*unit:.2f}" fill="none" stroke="#7adacd" opacity=".4"/>')
+line([(cx,191),(cx,487)],"#a7efe3",1,.5)
+line([(32,cy),(340,cy)],"#a7efe3",1,.5)
+
+def prime(n):
+    return n > 1 and all(n % d for d in range(2, int(n**.5)+1))
+
+for a in range(-17,18):
+    for b in range(-17,18):
+        norm = a*a+b*b
+        if norm > 289:
+            continue
+        if a and b:
+            if not prime(norm):
+                continue
+        elif abs(a+b)%4 != 3 or not prime(abs(a+b)):
+            continue
+        accent = norm in (13,41,89,149,229) or a*b == 0
+        dot(cx+a*unit,cy+b*unit,3.8 if accent else 2.3,"#ffb558" if accent else cream)
+finish("algebraic-number-theory")
+
+# A geometric graph and its minimum spanning tree, computed by Kruskal's algorithm.
+start("#4b183d", "#aa3943")
+layout = Random(594)
+points = [(14+37*i+layout.uniform(-11,11),225+39*j+layout.uniform(-14,14))
+          for j in range(7) for i in range(10)]
+edges = sorted(((x-X)**2+(y-Y)**2,i,j) for i,(x,y) in enumerate(points)
+               for j,(X,Y) in enumerate(points[:i]))
+for length2,i,j in edges:
+    if length2 < 68**2:
+        line([points[i],points[j]],"#ffbab7",1.15,.44)
+parent = list(range(len(points)))
+
+def root(i):
+    while parent[i] != i:
+        i = parent[i]
+    return i
+
+for _,i,j in edges:
+    a,b = root(i),root(j)
+    if a != b:
+        parent[a] = b
+        line([points[i],points[j]],"#ffbf65",3.1)
+for x,y in points:
+    dot(x,y,4.7,"#58203a")
+    dot(x,y,3.1,cream)
+finish("advanced-algorithms")

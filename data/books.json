@@ -1,5 +1,30 @@
 [
   {
+    "slug": "algebraic-number-theory",
+    "title": "The Arithmetic of Number Fields",
+    "subject": "Mathematics",
+    "description": "A graduate course in algebraic number theory covering ideals, the splitting of primes, local fields and class field theory.",
+    "pages": 506,
+    "lines": [
+      "The Arithmetic",
+      "of Number Fields"
+    ],
+    "size": 10
+  },
+  {
+    "slug": "advanced-algorithms",
+    "title": "Advanced Algorithms",
+    "subject": "Programming",
+    "also": "Mathematics",
+    "description": "Graph algorithms, network flows, randomized methods and approximation algorithms, with exercises and Python examples.",
+    "pages": 594,
+    "lines": [
+      "Advanced",
+      "Algorithms"
+    ],
+    "size": 14
+  },
+  {
     "slug": "strings",
     "title": "String Theory",
     "subject": "Physics",
