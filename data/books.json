@@ -1,5 +1,80 @@
 [
   {
+    "slug": "high-dimensional-statistics",
+    "title": "Statistics in High Dimensions",
+    "subject": "Mathematics",
+    "also": "AI & ML",
+    "description": "What happens when there are more variables than observations? Topics include sparse regression, concentration and random matrices.",
+    "pages": 530,
+    "lines": [
+      "Statistics in",
+      "High Dimensions"
+    ],
+    "size": 10
+  },
+  {
+    "slug": "distributed-systems",
+    "title": "Distributed Systems",
+    "subject": "Programming",
+    "description": "How machines agree despite failures, with chapters on replication, consensus, consistency, sharding and transactions.",
+    "pages": 598,
+    "lines": [
+      "Distributed",
+      "Systems"
+    ],
+    "size": 14
+  },
+  {
+    "slug": "mathematics-of-deep-learning",
+    "title": "The Mathematics of Deep Learning",
+    "subject": "AI & ML",
+    "also": "Mathematics",
+    "description": "How depth, width and data shape approximation, optimization, generalization and feature learning in neural networks.",
+    "pages": 559,
+    "lines": [
+      "The Mathematics",
+      "of Deep Learning"
+    ],
+    "size": 10
+  },
+  {
+    "slug": "differential-topology",
+    "title": "Differential Topology",
+    "subject": "Mathematics",
+    "description": "From smooth maps and transversality to Morse theory, cobordism and the classification of manifolds.",
+    "pages": 520,
+    "lines": [
+      "Differential",
+      "Topology"
+    ],
+    "size": 14
+  },
+  {
+    "slug": "operating-systems",
+    "title": "Operating Systems",
+    "subject": "Programming",
+    "description": "A tour of processes, virtual memory, concurrency and file systems through the source code of the xv6 kernel for RISC-V.",
+    "pages": 558,
+    "lines": [
+      "Operating",
+      "Systems"
+    ],
+    "size": 14
+  },
+  {
+    "slug": "convex-optimization",
+    "title": "Convex Optimization",
+    "subject": "Mathematics",
+    "also": "AI & ML",
+    "description": "Convex geometry and duality, followed by gradient methods, interior-point algorithms and large-scale optimization.",
+    "pages": 549,
+    "lines": [
+      "Convex",
+      "Optimization"
+    ],
+    "size": 12
+  },
+  {
     "slug": "algebraic-number-theory",
     "title": "The Arithmetic of Number Fields",
     "subject": "Mathematics",

@@ -679,3 +679,111 @@ for x,y in points:
     dot(x,y,4.7,"#58203a")
     dot(x,y,3.1,cream)
 finish("advanced-algorithms")
+
+# A projection of a high-dimensional sample with principal axes and nested ellipses.
+start("#171945", "#3545a1")
+sample = Random(530)
+def project(u,v):
+    return 189+u*.86+v*.51, 344-u*.51+v*.86
+for i in range(1150):
+    u,v=sample.gauss(0,96),sample.gauss(0,39)
+    x,y=project(u,v)
+    if y>186:
+        dot(x,y,sample.uniform(.65,2.45),"#ffd080" if abs(v)>48 else "#91e5fe",sample.uniform(.4,.96))
+for k in range(1,7):
+    line([project(28*k*cos(t*tau/150),11.5*k*sin(t*tau/150)) for t in range(151)],cream,1.15,.72)
+for u,v in ((215,0),(0,109)):
+    line([project(-u,-v),project(u,v)],"#ffbd62",2)
+    dot(*project(u,v),4.3,cream)
+finish("high-dimensional-statistics")
+
+# Layerwise transformation of a grid into curved feature coordinates.
+start("#123c3b","#00675d")
+def layer(k,u,v):
+    a=k/4
+    return (58+66*k+34*u+11*v+11*a*sin(v*3+u),
+            372-15*k+66*v-20*u+43*a*sin(3*u+v*1.8))
+for j in range(9):
+    for i in range(9):
+        points=[layer(k,i/4-1,j/4-1) for k in range(5)]
+        line(points,"#8bf5cf",.7,.23)
+for k in range(5):
+    for i in range(9):
+        p=i/4-1
+        for points in ([layer(k,p,j/24-1) for j in range(49)],
+                       [layer(k,j/24-1,p) for j in range(49)]):
+            line(points,"#89e6c5" if k%2==0 else "#ffcd93",1.2,.88)
+        for j in range(9):
+            dot(*layer(k,p,j/4-1),1.8,"#ffc373" if p>0 else cream)
+finish("mathematics-of-deep-learning")
+
+# A trefoil with the crossing order determined by the height of its centerline.
+start("#4d2049","#922950")
+def knot(t):
+    return (186+50*(sin(t)+2*sin(2*t)),332+45*(cos(t)-2*cos(2*t)),-sin(3*t))
+for i in sorted(range(600), key=lambda i:knot(i*tau/600)[2]):
+    t=i*tau/600
+    x,y,z=knot(t)
+    X,Y,_=knot(t+.001)
+    dx,dy=X-x,Y-y
+    length=(dx*dx+dy*dy)**.5
+    def edge(d):
+        return x+d*dy/length,y-d*dx/length
+    line([edge(-19),edge(19)],"#360e35",3.5)
+    line([edge(-16),edge(16)],"#ffac77",3.2,.77+.22*z)
+    if i%3==0:
+        line([edge(-16),edge(16)],"#672344",1,.8)
+    for d in (-16,-8,0,8,16):
+        dot(*edge(d),1.25 if abs(d)==16 else .88,cream)
+finish("differential-topology")
+
+# A scheduler timeline with migrations between cores.
+start("#14253e","#1a415a")
+jobs=Random(558)
+palette=["#ffa466","#5ecfc3","#ef7162","#9cbcff","#ffda7a"]
+previous={}
+for row in range(10):
+    y=220+25*row
+    x=-jobs.randrange(50)
+    while x<360:
+        job=jobs.randrange(5)
+        width=jobs.choice([14,24,34,54,74])
+        parts.append(f'<rect x="{x}" y="{y}" width="{width}" height="14" rx="2" fill="{palette[job]}"/>')
+        if job in previous and previous[job][1] < y:
+            u,v=previous[job]
+            path(f"M{u},{v+14} C{u},{v+27} {x+6},{y-13} {x+6},{y}",stroke=cream,width=1.3,opacity=.75)
+            dot(x+6,y,2.2,cream)
+        previous[job]=x+width-6,y
+        x+=width+jobs.choice([3,3,9])
+finish("operating-systems")
+
+# A spacetime diagram of eight processes exchanging messages.
+start("#451d22","#a8402b")
+for i in range(8):
+    x=44+40*i
+    line([(x,200),(x,490)],"#ffc4a9",1.2,.6)
+    dot(x,200,3.4,cream)
+for i,j,t,delay in [(2,0,213,31),(2,1,219,40),(2,4,225,27),(2,5,234,43),(2,7,240,30),
+                    (0,2,266,26),(1,2,278,23),(4,2,277,32),(7,2,287,39),(5,2,295,21),
+                    (2,6,344,34),(2,3,350,28),(2,0,356,25),(2,1,365,38),(2,7,370,33),
+                    (0,2,405,34),(3,2,396,27),(6,2,413,31),(7,2,425,44),(1,2,423,29)]:
+    p,q=(44+i*40,t),(44+j*40,t+delay)
+    ink="#ffd179" if i==2 else "#a0e6df"
+    line([p,q],ink,2)
+    dot(*p,3.3,cream)
+    dot(*q,5.3,ink)
+    dot(*q,2,"#6b2420")
+finish("distributed-systems")
+
+# A zigzagging gradient descent trajectory on a tilted quadratic.
+start("#1f2f52","#325987")
+def quadratic(x,y):
+    return 185+0.94*x-.34*y,347+.34*x+.94*y
+for i in range(1,32):
+    line([quadratic(12*i*cos(t*tau/180),4.5*i*sin(t*tau/180)) for t in range(181)],"#91e4db",1.15,.72)
+steps=[quadratic(-166*.84**i,(-1)**i*79*.87**i) for i in range(23)]
+line(steps,"#ffac62",2.7)
+for i,p in enumerate(steps):
+    dot(*p,max(2.4,5-i*.16),cream)
+dot(185,347,5,"#ffc462")
+finish("convex-optimization")
