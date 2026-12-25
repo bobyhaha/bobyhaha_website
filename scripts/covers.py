@@ -787,3 +787,134 @@ for i,p in enumerate(steps):
     dot(*p,max(2.4,5-i*.16),cream)
 dot(185,347,5,"#ffc462")
 finish("convex-optimization")
+
+# The lower envelope of a family of lines, as used by the convex hull trick.
+start("#2c1d52","#6a3390")
+def tangent(k,x):
+    # Tangent to a downward parabola at u, in drawing coordinates.
+    u=24+24*k
+    return 262+.0062*(u-180)**2+.0124*(u-180)*(x-u)
+for k in range(14):
+    line([(x,tangent(k,x)) for x in range(-5,366) if tangent(k,x)>190],"#c9a4ff",1.3,.72)
+envelope=[(x,max(tangent(k,x) for k in range(14))) for x in range(-4,365)]
+path("M-4,490 "+" ".join(f"L{x},{y:.1f}" for x,y in envelope)+" L364,490Z","#ffb45f",opacity=.2)
+line(envelope,"#ffbf6b",3.4)
+for k in range(13):
+    x=36+24*k
+    dot(x,tangent(k,x),4,cream)
+finish("contest-algorithms")
+
+# A syntax tree lowered to rows of machine code bytes.
+start("#0f3442","#14606b")
+code=Random(693)
+tree={"":(180,205)}
+inks=["#ffb35c","#7fe0d0","#ff8d72","#b3c7ff"]
+for depth in range(4):
+    for name in [n for n in tree if len(n)==depth]:
+        x,y=tree[name]
+        for bit,sign in (("0",-1),("1",1)):
+            child=name+bit
+            tree[child]=(x+sign*84/2**depth,y+36)
+            X,Y=tree[child]
+            ink=inks[int(child[:2],2)] if depth else cream
+            line([(x,y),(X,Y)],ink,2,.9)
+for name,(x,y) in tree.items():
+    dot(x,y,8-1.2*len(name),inks[int(name[:2],2)] if len(name)>1 else cream)
+    if len(name)==4:
+        ink=inks[int(name[:2],2)]
+        line([(x,y),(x,374)],ink,1.2,.6)
+        for row in range(8):
+            if code.random()<.82:
+                parts.append(f'<rect x="{x-8:.1f}" y="{374+13*row}" width="16" height="9" rx="1.5" fill="{ink}" opacity="{code.uniform(.4,1):.2f}"/>')
+finish("compilers")
+
+# A B+ tree with a highlighted search path and linked leaves.
+start("#3f1f2b","#94402f")
+def page(x,y,keys,hit=None,cell=12):
+    left=x-keys*cell/2
+    for i in range(keys):
+        fill="#ffc466" if i==hit else "#ffd9c0"
+        parts.append(f'<rect x="{left+i*cell:.1f}" y="{y}" width="{cell-1.5}" height="19" rx="1.5" fill="{fill}" opacity="{1 if i==hit else .8}"/>')
+levels=[(212,[180]),(292,[66,180,294]),(382,[28+38*i for i in range(9)])]
+for (y,upper),(Y,lower) in zip(levels,levels[1:]):
+    for i,x in enumerate(upper):
+        for j in range(3):
+            X=lower[3*i+j]
+            chosen=(Y==292 and j==2) or (Y==382 and i==2 and j==0)
+            u=x+(j-1)*(14 if y==212 else 12)
+            path(f"M{u} {y+19}C{u} {y+52} {X} {Y-34} {X} {Y}",stroke="#ffc466" if chosen else "#ffb99a",width=3 if chosen else 1.3,opacity=1 if chosen else .75)
+page(180,212,4,3,14)
+for i,x in enumerate(levels[1][1]):
+    page(x,292,3,0 if i==2 else None)
+for i,x in enumerate(levels[2][1]):
+    for row in range(4):
+        page(x,382+22*row,3,1 if i==6 and row==2 else None,10)
+    if i<8:
+        line([(x+14,391),(x+24,391)],cream,1.8)
+finish("databases")
+
+# Additive increase and multiplicative decrease: four flows approach a fair share.
+start("#0d2b4e","#17608a")
+rates=[92.,46.,14.,3.]
+history=[]
+for step in range(181):
+    history.append(rates[:])
+    if sum(rates)>=190:
+        rates=[r/2 for r in rates]
+    else:
+        rates=[r+1.55 for r in rates]
+bottom=[480.]*181
+for flow,ink in enumerate(["#ffb45c","#ff8267","#6fd8d0","#a9c8ff"]):
+    top=[b-h[flow] for b,h in zip(bottom,history)]
+    d="M"+" L".join(f"{2*i},{y:.1f}" for i,y in enumerate(top))
+    d+=" L"+" L".join(f"{2*i},{bottom[i]:.1f}" for i in reversed(range(181)))+"Z"
+    path(d,ink,opacity=.88)
+    line([(2*i,y) for i,y in enumerate(top)],cream,1.5)
+    bottom=top
+path("M0 284H360",stroke=cream,width=1.6,opacity=.85)
+for i in range(15):
+    for j in range(4):
+        dot(12+24*i,272-13*j,1.8,cream,.75-.16*j)
+finish("computer-networks")
+
+# A Galton board; the bins hold the outcome of a simulated run.
+start("#0f3b35","#1c7058")
+board=Random(519)
+for row in range(12):
+    for i in range(row+1):
+        dot(180+24*(i-row/2),204+13*row,2.7,cream,.9)
+bins=[0]*13
+for _ in range(210):
+    bins[sum(board.random()<.5 for _ in range(12))]+=1
+for i,n in enumerate(bins):
+    x=180+24*(i-6)
+    for k in range(n):
+        dot(x-7+7*(k%3),476-7*(k//3),3.1,"#ffbd62" if abs(i-6)<2 else "#8fe3c0")
+for i in range(14):
+    line([(180+24*(i-6.5),362),(180+24*(i-6.5),480)],"#b9efd8",1,.6)
+x=180
+trail=[(180,190)]
+for row in range(12):
+    x+=board.choice((-12,12))
+    trail.append((x,210+13*row))
+line(trail,"#ff9a6b",2.6)
+dot(*trail[-1],5,"#ff9a6b")
+finish("quant-interviews")
+
+# A commit graph: branches leave the main line and are merged back.
+start("#1b1f3b","#39407e")
+commits=Random(232)
+lanes=[60,120,180,240,300]
+inks=[cream,"#ffb45c","#74dbc6","#ff8a7a","#a9b9ff"]
+line([(60,190),(60,490)],cream,3)
+for lane,first,last in [(1,1,5),(2,2,9),(3,4,7),(4,5,11),(1,7,12),(3,9,13)]:
+    x,y,Y=lanes[lane],204+21*first,204+21*last
+    path(f"M60 {y}C60 {y+17} {x} {y+4} {x} {y+21}V{Y-21}C{x} {Y-4} 60 {Y-17} 60 {Y}",stroke=inks[lane],width=2.6)
+    for row in range(first+1,last):
+        if row in (first+1,last-1) or commits.random()<.7:
+            dot(x,204+21*row,5.4,inks[lane])
+            dot(x,204+21*row,2.2,"#262b55")
+for row in range(14):
+    dot(60,204+21*row,6.2,cream)
+    dot(60,204+21*row,2.6,"#262b55")
+finish("missing-semester")

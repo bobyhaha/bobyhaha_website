@@ -1,5 +1,78 @@
 [
   {
+    "slug": "quant-interviews",
+    "title": "Quant Interview Questions",
+    "subject": "Mathematics",
+    "also": "Programming",
+    "description": "Worked problems in probability, brainteasers, market making, statistics, options and coding, with ten mock interviews.",
+    "pages": 519,
+    "lines": [
+      "Quant Interview",
+      "Questions"
+    ],
+    "size": 11
+  },
+  {
+    "slug": "compilers",
+    "title": "Compilers",
+    "subject": "Programming",
+    "description": "From source text to fast x86-64 code, built around a complete optimizing compiler. An unofficial companion to MIT 6.1100.",
+    "pages": 693,
+    "lines": [
+      "Compilers"
+    ],
+    "size": 16
+  },
+  {
+    "slug": "contest-algorithms",
+    "title": "Contest Algorithms",
+    "subject": "Programming",
+    "also": "Mathematics",
+    "description": "Competitive programming up to Codeforces 3000, with ideas, proofs and C++ code for each technique.",
+    "pages": 596,
+    "lines": [
+      "Contest",
+      "Algorithms"
+    ],
+    "size": 14
+  },
+  {
+    "slug": "databases",
+    "title": "Database Systems",
+    "subject": "Programming",
+    "description": "Relational algebra and SQL, storage, indexes, query optimization, transactions and recovery.",
+    "pages": 616,
+    "lines": [
+      "Database",
+      "Systems"
+    ],
+    "size": 14
+  },
+  {
+    "slug": "computer-networks",
+    "title": "Computer Networks",
+    "subject": "Programming",
+    "description": "Congestion control, routing, datacenter networks, wireless and security, from first principles to Internet scale.",
+    "pages": 600,
+    "lines": [
+      "Computer",
+      "Networks"
+    ],
+    "size": 14
+  },
+  {
+    "slug": "missing-semester",
+    "title": "The Tools Nobody Taught You",
+    "subject": "Programming",
+    "description": "A beginner’s tutorial to the shell, Vim, Git, SSH and debugging, inspired by MIT’s Missing Semester.",
+    "pages": 232,
+    "lines": [
+      "The Tools Nobody",
+      "Taught You"
+    ],
+    "size": 10
+  },
+  {
     "slug": "high-dimensional-statistics",
     "title": "Statistics in High Dimensions",
     "subject": "Mathematics",
@@ -220,7 +293,7 @@
     "title": "The Craft of Fast Code",
     "subject": "Programming",
     "description": "An unofficial MIT 6.106 companion on profiling, vectorization, caches and parallel programming.",
-    "pages": 998,
+    "pages": 999,
     "lines": [
       "The Craft",
       "of Fast Code"
