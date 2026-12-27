@@ -1,5 +1,29 @@
 [
   {
+    "slug": "black-holes-and-quantum-gravity",
+    "title": "Black Holes and Quantum Gravity",
+    "subject": "Physics",
+    "description": "How black holes store and radiate information, from event horizons and Hawking radiation to microstates, holography and islands.",
+    "pages": 557,
+    "lines": [
+      "Black Holes and",
+      "Quantum Gravity"
+    ],
+    "size": 10
+  },
+  {
+    "slug": "representation-theory",
+    "title": "Representation Theory",
+    "subject": "Mathematics",
+    "description": "How linear maps encode symmetry, from characters of finite groups and quivers to Lie algebras, quantum groups and the Langlands dual.",
+    "pages": 552,
+    "lines": [
+      "Representation",
+      "Theory"
+    ],
+    "size": 11
+  },
+  {
     "slug": "quant-interviews",
     "title": "Quant Interview Questions",
     "subject": "Mathematics",

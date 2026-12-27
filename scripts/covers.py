@@ -918,3 +918,58 @@ for row in range(14):
     dot(60,204+21*row,6.2,cream)
     dot(60,204+21*row,2.6,"#262b55")
 finish("missing-semester")
+
+# Edge-on accretion disk with the far side lensed above and below the shadow.
+start("#0b1635", "#3b2348")
+stars(140)
+parts.append('''<defs>
+<radialGradient id="halo"><stop offset=".45" stop-color="#ffa462" stop-opacity=".75"/><stop offset=".58" stop-color="#f26545" stop-opacity=".36"/><stop offset="1" stop-color="#ef5e45" stop-opacity="0"/></radialGradient>
+<linearGradient id="disk"><stop stop-color="#fc6941"/><stop offset=".27" stop-color="#fff2b5"/><stop offset=".63" stop-color="#ffad6b"/><stop offset="1" stop-color="#cf423d"/></linearGradient>
+</defs><g transform="translate(184,339) rotate(-12)">''')
+dot(0,0,163,"url(#halo)")
+dot(0,0,83,"#060b20")
+for i in range(4):
+    parts.append(f'<circle r="{76+i*1.3}" fill="none" stroke="#ffb36d" stroke-width="{1.5 if i==0 else .75}" opacity="{1-i*.18}"/>')
+dust=Random(557)
+for side in [-1,1]:
+    for i in range(58):
+        a=i/57
+        r=78+51*a
+        height=(78+52*a) if side<0 else (78+14*a)
+        pts=[]
+        for j in range(-104,105):
+            x=2*j
+            y=side*(height*exp(-(abs(x)/r)**2.5)+a*13)
+            pts.append((x,y))
+        line(pts,"url(#disk)",dust.uniform(.45,1.45),(.92-.68*a) if side<0 else .52-.42*a)
+for j in range(42):
+    k=j/41
+    line([(x,(-15+36*k)*(1-.45*(x/210)**2)+.7*sin(x/54+3*k)) for x in range(-212,213,5)],
+         "url(#disk)",1.1,.92-.77*abs(k*2-1))
+parts.append('</g>')
+finish("black-holes-and-quantum-gravity")
+
+# Hexagonal weight diagram of an SU(3) representation. The multiplicity
+# increases by one with each step away from the boundary.
+start("#112f41","#0a5655")
+radius=6
+def weight(a,b):
+    return (183+22*(a+.5*b),346+22*(3**.5/2)*b)
+def shell(a,b):
+    return max(abs(a),abs(b),abs(a+b))
+for k in range(1,radius+1):
+    pts=[weight(a*k,b*k) for a,b in [(1,0),(0,1),(-1,1),(-1,0),(0,-1),(1,-1),(1,0)]]
+    line(pts,"#80dfcd",1.4,.88)
+weights=[(a,b) for a in range(-radius,radius+1) for b in range(-radius,radius+1) if shell(a,b)<=radius]
+for a,b in weights:
+    for da,db in [(1,0),(0,1),(-1,1)]:
+        if shell(a+da,b+db)<=radius:
+            line([weight(a,b),weight(a+da,b+db)],"#a9f7df",1,.48)
+for a,b in weights:
+    level=radius-shell(a,b)
+    x,y=weight(a,b)
+    dot(x,y,3.9+.95*level,"#103846")
+    dot(x,y,2.6+.94*level,["#79dbc8",cream,"#8ae4da","#ffbc66",cream,"#ff9468","#ffcf65"][level])
+    if level>=2:
+        dot(x,y,1.1+.54*level,"#114456")
+finish("representation-theory")
