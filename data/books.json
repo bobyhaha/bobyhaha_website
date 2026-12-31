@@ -1,5 +1,29 @@
 [
   {
+    "slug": "complex-geometry-and-hodge-theory",
+    "title": "Complex Geometry and Hodge Theory",
+    "subject": "Mathematics",
+    "description": "An elliptic curve introduces the link between geometry and topology. Later chapters explore Kähler manifolds, period maps and mirror symmetry.",
+    "pages": 539,
+    "lines": [
+      "Complex Geometry",
+      "and Hodge Theory"
+    ],
+    "size": 9
+  },
+  {
+    "slug": "game-theory-and-mechanism-design",
+    "title": "Game Theory and Mechanism Design",
+    "subject": "Mathematics",
+    "description": "How players choose strategies and how rules shape their choices, from poker and Nash equilibria to kidney exchange, voting and auctions.",
+    "pages": 572,
+    "lines": [
+      "Game Theory and",
+      "Mechanism Design"
+    ],
+    "size": 9
+  },
+  {
     "slug": "black-holes-and-quantum-gravity",
     "title": "Black Holes and Quantum Gravity",
     "subject": "Physics",

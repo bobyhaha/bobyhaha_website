@@ -1,4 +1,5 @@
 """Rebuild the small, standalone SVG illustrations used by the Books page."""
+import cmath
 from math import cos, sin, exp, log2, pi, tau
 from pathlib import Path
 from random import Random
@@ -973,3 +974,43 @@ for a,b in weights:
     if level>=2:
         dot(x,y,1.1+.54*level,"#114456")
 finish("representation-theory")
+
+# Slice of the Fermat quintic, z1**5 + z2**5 = 1. Rotate the five
+# branches of each root, then project the four real coordinates in pairs.
+start("#20183e", "#47256c")
+stars(64)
+def quintic(u, v, a, b):
+    z = complex(u, v)
+    p = cmath.cos(z)**.4 * cmath.exp(1j*tau*a/5)
+    q = cmath.sin(z)**.4 * cmath.exp(1j*tau*b/5)
+    return (185 + 87*(p.real - .40*q.imag), 333 + 75*(q.real + .45*p.imag))
+
+for a in range(5):
+    for b in range(5):
+        ink = ["#8ac9ff", "#f7b4da", "#b6a3ff", "#ffce8d", "#83ece5"][(a+2*b)%5]
+        for j in range(13):
+            u = pi*j/24
+            points = [quintic(u, k/18, a, b) for k in range(-21,22)]
+            line(points, ink, 1.4 if j in (0,12) else .75, .84 if j in (0,12) else .46)
+        for j in (-1,0,1):
+            line([quintic(pi*k/48, j*21/18, a, b) for k in range(25)], cream, .9, .74)
+finish("complex-geometry-and-hodge-theory")
+
+# Spatial prisoner's dilemma. One defector in a sea of cooperators.
+# The colors distinguish persistent strategies from switches on the last turn.
+start("#072f3b", "#02595c")
+radius = 40
+cells = [(x,y) for x in range(-radius,radius+1) for y in range(-radius,radius+1)]
+neighbors = {p: [(p[0]+i,p[1]+j) for i in (-1,0,1) for j in (-1,0,1)] for p in cells}
+coop = {p: p != (0,0) for p in cells}
+for turn in range(114):
+    score = {p: (10 if coop[p] else 19)*sum(coop.get(q,True) for q in neighbors[p]) for p in cells}
+    before = coop
+    coop = {p: before[max(neighbors[p],key=lambda q: score.get(q,0))] for p in cells}
+colors = {(True,True):"#1a917e",(False,False):"#103243",
+          (False,True):"#ff935b",(True,False):"#ffd072"}
+for change, ink in colors.items():
+    tiles = [f"M{182+5*x},{342+5*y}h4.7v4.7h-4.7z" for x,y in cells
+             if abs(y)<=27 and abs(x)<=37 and (before[x,y],coop[x,y]) == change]
+    path("".join(tiles), ink)
+finish("game-theory-and-mechanism-design")
