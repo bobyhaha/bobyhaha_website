@@ -1,5 +1,31 @@
 [
   {
+    "slug": "scattering-amplitudes-and-the-amplituhedron",
+    "title": "Scattering Amplitudes and the Amplituhedron",
+    "subject": "Physics",
+    "also": "Mathematics",
+    "description": "How do simple rules for combining particles reveal the geometry of scattering? From spinor helicity and recursion to the double copy and celestial amplitudes.",
+    "pages": 582,
+    "lines": [
+      "Scattering",
+      "Amplitudes and",
+      "the Amplituhedron"
+    ],
+    "size": 10
+  },
+  {
+    "slug": "quantum-chaos-and-holography",
+    "title": "Quantum Chaos and Holography",
+    "subject": "Physics",
+    "description": "How does a quantum system lose track of local information? Follow the spread of a perturbation from random matrices and the SYK model to black holes and wormholes.",
+    "pages": 502,
+    "lines": [
+      "Quantum Chaos",
+      "and Holography"
+    ],
+    "size": 12
+  },
+  {
     "slug": "mirror-symmetry",
     "title": "Mirror Symmetry",
     "subject": "Mathematics",

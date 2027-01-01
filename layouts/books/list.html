@@ -2,6 +2,10 @@
 <section class="inside library">
   <h1>Books</h1>
   <p>Textbooks and my AI-assisted study guides. I made most of the guides with Claude. Check important details against the original sources.</p>
+  <div class="links study-guide">
+    <a href="{{ "books/study-guide.pdf" | relURL }}">Study guide {{ partial "icon.html" "out" }}</a>
+    <span>11 reading paths · PDF · 143 pages</span>
+  </div>
   <div class="tools">
     <div class="subjects" role="group" aria-label="Filter by subject">
       {{ range slice "All" "Physics" "Mathematics" "AI & ML" "Programming" "Japanese" }}

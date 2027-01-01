@@ -1037,3 +1037,47 @@ for y in (211,324,444):
     dot(185,y,6,cream,.18)
     dot(185,y,2.8,cream)
 finish("mirror-symmetry")
+
+# Scattering amplitudes. Project a cyclic polytope on a trigonometric moment curve.
+start("#36132d", "#8c303d")
+vertices = []
+for i in range(17):
+    a = tau*i/17 - .24
+    vertices.append((184+119*cos(a)+39*cos(2*a+1), 339+94*sin(a)+30*sin(2*a+.3)))
+for i,p in enumerate(vertices):
+    q = vertices[(i+1)%len(vertices)]
+    r = vertices[(i+7)%len(vertices)]
+    path(f"M{p[0]:.1f} {p[1]:.1f}L{q[0]:.1f} {q[1]:.1f}L{r[0]:.1f} {r[1]:.1f}Z",
+         ("#ffac47","#fa566c","#fc713e")[i%3],opacity=.6)
+    for j in range(i):
+        line([p,vertices[j]],cream,.75,.43)
+for i,p in enumerate(vertices):
+    line([p,vertices[(i+6)%17]],"#ffcf78",1.6)
+    line([p,vertices[(i+1)%17]],cream,1.4)
+    dot(*p,3.4,cream)
+finish("scattering-amplitudes-and-the-amplituhedron")
+
+# Quantum chaos. Geodesics of the Poincare disk connect successive
+# iterates of the angle doubling map on its boundary.
+start("#002f35", "#064f59")
+cx,cy,r = 186,331,125
+dot(cx,cy,r,"#032032")
+
+def geodesic(a, ink, width, opacity):
+    b = 2*a + .57
+    da = (b-a+pi)%tau-pi
+    radius = r*abs(sin(da/2)/cos(da/2))
+    x,y = cx+r*cos(a),cy+r*sin(a)
+    u,v = cx+r*cos(b),cy+r*sin(b)
+    path(f"M{x:.2f} {y:.2f}A{radius:.2f} {radius:.2f} 0 0 {int(da<0)} {u:.2f} {v:.2f}",
+         stroke=ink,width=width,opacity=opacity)
+    return x,y
+
+for i in range(256):
+    pt = geodesic(tau*i/256,"#71ffda" if i%4 else "#ffdb90",.85,.57)
+    if i%4==0:
+        dot(*pt,1.65,cream)
+for i in range(14):
+    pt = geodesic(.033*2**i-.57,"#ffb44f",2.2,1)
+    dot(*pt,3.2,cream)
+finish("quantum-chaos-and-holography")
