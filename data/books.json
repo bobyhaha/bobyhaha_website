@@ -1,5 +1,42 @@
 [
   {
+    "slug": "mirror-symmetry",
+    "title": "Mirror Symmetry",
+    "subject": "Mathematics",
+    "also": "Physics",
+    "description": "How can integrals on one space count curves on another? The quintic threefold leads into mirror symmetry, from string theory to torus fibrations.",
+    "pages": 1003,
+    "lines": [
+      "Mirror",
+      "Symmetry"
+    ],
+    "size": 14
+  },
+  {
+    "slug": "strings",
+    "title": "String Theory",
+    "subject": "Physics",
+    "description": "From the dynamics of a single string to D-branes, holography and quantum gravity, with worked solutions at the end of each chapter.",
+    "pages": 1204,
+    "lines": [
+      "String",
+      "Theory"
+    ],
+    "size": 16
+  },
+  {
+    "slug": "quantum-field-theory",
+    "title": "Quantum Field Theory",
+    "subject": "Physics",
+    "description": "A 203-chapter course from particles and fields to gauge theory, the conformal bootstrap, supersymmetry and scattering amplitudes.",
+    "pages": 2130,
+    "lines": [
+      "Quantum",
+      "Field Theory"
+    ],
+    "size": 14
+  },
+  {
     "slug": "complex-geometry-and-hodge-theory",
     "title": "Complex Geometry and Hodge Theory",
     "subject": "Mathematics",
@@ -65,7 +102,7 @@
     "title": "Compilers",
     "subject": "Programming",
     "description": "From source text to fast x86-64 code, built around a complete optimizing compiler. An unofficial companion to MIT 6.1100.",
-    "pages": 693,
+    "pages": 689,
     "lines": [
       "Compilers"
     ],
@@ -113,7 +150,7 @@
     "title": "The Tools Nobody Taught You",
     "subject": "Programming",
     "description": "A beginner’s tutorial to the shell, Vim, Git, SSH and debugging, inspired by MIT’s Missing Semester.",
-    "pages": 232,
+    "pages": 234,
     "lines": [
       "The Tools Nobody",
       "Taught You"
@@ -175,7 +212,7 @@
     "title": "Operating Systems",
     "subject": "Programming",
     "description": "A tour of processes, virtual memory, concurrency and file systems through the source code of the xv6 kernel for RISC-V.",
-    "pages": 558,
+    "pages": 554,
     "lines": [
       "Operating",
       "Systems"
@@ -200,7 +237,7 @@
     "title": "The Arithmetic of Number Fields",
     "subject": "Mathematics",
     "description": "A graduate course in algebraic number theory covering ideals, the splitting of primes, local fields and class field theory.",
-    "pages": 506,
+    "pages": 502,
     "lines": [
       "The Arithmetic",
       "of Number Fields"
@@ -221,24 +258,12 @@
     "size": 14
   },
   {
-    "slug": "strings",
-    "title": "String Theory",
-    "subject": "Physics",
-    "description": "Second edition with 14 parts on worldsheet dynamics, D-branes, compactification, holography and quantum gravity.",
-    "pages": 1004,
-    "lines": [
-      "String",
-      "Theory"
-    ],
-    "size": 16
-  },
-  {
     "slug": "ml-systems",
     "title": "The Machinery of Large Models",
     "subject": "AI & ML",
     "also": "Programming",
     "description": "LLM infrastructure from GPU kernels to distributed training, inference scheduling and the cost of running a fleet.",
-    "pages": 524,
+    "pages": 522,
     "lines": [
       "The Machinery",
       "of Large Models"
@@ -260,18 +285,6 @@
     "size": 9
   },
   {
-    "slug": "quantum-field-theory",
-    "title": "Quantum Field Theory",
-    "subject": "Physics",
-    "description": "A 19-part QFT course with worked solutions, from perturbation theory to gauge fields, scattering and the Atiyah–Singer index theorem.",
-    "pages": 2046,
-    "lines": [
-      "Quantum",
-      "Field Theory"
-    ],
-    "size": 14
-  },
-  {
     "slug": "probability-and-stochastic-calculus",
     "title": "Probability and Stochastic Calculus",
     "subject": "Mathematics",
@@ -289,7 +302,7 @@
     "title": "Fields of Quantum Matter",
     "subject": "Physics",
     "description": "A graduate course in condensed matter field theory, from superconductivity and the quantum Hall effect to anyons and topological order.",
-    "pages": 600,
+    "pages": 604,
     "lines": [
       "Fields of",
       "Quantum",
@@ -302,7 +315,7 @@
     "title": "Algebraic Geometry",
     "subject": "Mathematics",
     "description": "From double points and schemes to the group law on a cubic, with worked examples and exercises.",
-    "pages": 516,
+    "pages": 520,
     "lines": [
       "Algebraic",
       "Geometry"
@@ -315,7 +328,7 @@
     "subject": "AI & ML",
     "also": "Programming",
     "description": "TinyML, quantization and on-device training. An unofficial companion to MIT 6.5940.",
-    "pages": 610,
+    "pages": 605,
     "lines": [
       "Small Models,",
       "Tiny Machines"
@@ -327,7 +340,7 @@
     "title": "Smooth Manifolds, Lie Groups and Lie Algebras",
     "subject": "Mathematics",
     "description": "Revised edition with expanded proofs, worked examples and solutions to exercises on manifolds and Lie theory.",
-    "pages": 502,
+    "pages": 508,
     "also": "Physics",
     "lines": [
       "Smooth Manifolds,",
@@ -365,7 +378,7 @@
     "title": "Topological Quantum Field Theory",
     "subject": "Physics",
     "description": "Cobordisms, knot invariants, anyons and topological matter in TQFT.",
-    "pages": 572,
+    "pages": 574,
     "lines": [
       "Topological",
       "Quantum",
@@ -379,7 +392,7 @@
     "title": "Algebraic Topology",
     "subject": "Mathematics",
     "description": "Homology, homotopy, spectral sequences and K-theory.",
-    "pages": 518,
+    "pages": 528,
     "lines": [
       "Algebraic",
       "Topology"
@@ -391,7 +404,7 @@
     "title": "Statistical Physics and Statistical Field Theory",
     "subject": "Physics",
     "description": "From the Ising model to critical phenomena and the renormalization group.",
-    "pages": 533,
+    "pages": 549,
     "lines": [
       "Statistical Physics",
       "and Statistical",
@@ -416,7 +429,7 @@
     "title": "Commutative Algebra",
     "subject": "Mathematics",
     "description": "Rings, modules, dimension theory and homological methods.",
-    "pages": 517,
+    "pages": 525,
     "lines": [
       "Commutative",
       "Algebra"
@@ -428,7 +441,7 @@
     "title": "Reinforcement Learning Theory",
     "subject": "AI & ML",
     "description": "Bandits, regret bounds, policy optimization and offline RL.",
-    "pages": 506,
+    "pages": 500,
     "lines": [
       "Reinforcement",
       "Learning Theory"
@@ -452,7 +465,7 @@
     "title": "Gauge Theory",
     "subject": "Physics",
     "description": "Solitons, instantons, confinement and duality in gauge fields.",
-    "pages": 502,
+    "pages": 510,
     "lines": [
       "Gauge",
       "Theory"
@@ -477,7 +490,7 @@
     "title": "Riemannian Geometry",
     "subject": "Mathematics",
     "description": "Geodesics, curvature, comparison theorems and Ricci flow.",
-    "pages": 579,
+    "pages": 571,
     "lines": [
       "Riemannian",
       "Geometry"
@@ -531,7 +544,7 @@
     "title": "Advanced General Relativity",
     "subject": "Physics",
     "description": "Black holes, radiation and quantum fields in curved spacetime.",
-    "pages": 509,
+    "pages": 507,
     "lines": [
       "Advanced General",
       "Relativity"
@@ -567,7 +580,7 @@
     "title": "Analysis",
     "subject": "Mathematics",
     "description": "Fourier series, complex functions, measure theory and functional analysis.",
-    "pages": 656,
+    "pages": 650,
     "lines": [
       "Analysis"
     ],
@@ -652,7 +665,7 @@
     "title": "Olympiad Mathematics",
     "subject": "Mathematics",
     "description": "Algebra, number theory, combinatorics and geometry for the IMO.",
-    "pages": 1013,
+    "pages": 989,
     "lines": [
       "Olympiad",
       "Mathematics"
@@ -676,7 +689,7 @@
     "title": "JLPT N5 · First Steps in Japanese",
     "subject": "Japanese",
     "description": "Kana, vocabulary, grammar and short stories for beginners.",
-    "pages": 712,
+    "pages": 710,
     "lines": [
       "JLPT N5"
     ],
@@ -688,7 +701,7 @@
     "title": "JLPT N4 · The Road to Intermediate Japanese",
     "subject": "Japanese",
     "description": "Kanji, grammar and reading practice across twenty lessons.",
-    "pages": 785,
+    "pages": 791,
     "lines": [
       "JLPT N4"
     ],
@@ -700,7 +713,7 @@
     "title": "JLPT N3 · The Complete N3 Course",
     "subject": "Japanese",
     "description": "Graded readings, grammar exercises and a mock exam.",
-    "pages": 704,
+    "pages": 700,
     "lines": [
       "JLPT N3"
     ],
@@ -712,7 +725,7 @@
     "title": "JLPT N2 · A Complete Course",
     "subject": "Japanese",
     "description": "Thematic vocabulary, grammar comparisons and reading comprehension.",
-    "pages": 629,
+    "pages": 627,
     "lines": [
       "JLPT N2"
     ],
@@ -724,7 +737,7 @@
     "title": "JLPT N1 · The Complete Guide",
     "subject": "Japanese",
     "description": "Advanced vocabulary, kanji, grammar, reading and listening.",
-    "pages": 545,
+    "pages": 543,
     "lines": [
       "JLPT N1"
     ],

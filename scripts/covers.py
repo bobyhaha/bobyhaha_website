@@ -1014,3 +1014,26 @@ for change, ink in colors.items():
              if abs(y)<=27 and abs(x)<=37 and (before[x,y],coop[x,y]) == change]
     path("".join(tiles), ink)
 finish("game-theory-and-mechanism-design")
+
+# Mirror symmetry. Two families of torus fibers meet on a central axis.
+start("#101937", "#33204c")
+stars(80)
+line([(185,192),(185,463)],cream,.85,.52)
+for side,ink,edge in [(-1,"#55e3df","#b9f4ff"),(1,"#ff7d86","#ffcf8d")]:
+    for j in range(35):
+        t = j/34
+        a = t*pi
+        x = 185 + side*(78 + 17*cos(a))
+        y = 324 + 58*cos(a)
+        rx,ry = 70+18*sin(a), 34+19*sin(a)
+        angle = side*(.53 + .91*t)
+        points = []
+        for k in range(81):
+            u = tau*k/80
+            v,w = rx*cos(u),ry*sin(u)
+            points.append((x+v*cos(angle)-w*sin(angle), y+v*sin(angle)+w*cos(angle)))
+        line(points, edge if j%6==0 or j==34 else ink, 1.65 if j%6==0 else 1.05,.91)
+for y in (211,324,444):
+    dot(185,y,6,cream,.18)
+    dot(185,y,2.8,cream)
+finish("mirror-symmetry")
