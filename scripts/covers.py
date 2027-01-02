@@ -1081,3 +1081,81 @@ for i in range(14):
     pt = geodesic(.033*2**i-.57,"#ffb44f",2.2,1)
     dot(*pt,3.2,cream)
 finish("quantum-chaos-and-holography")
+
+# Quantum information. Reflect a regular right-angled pentagon in its
+# geodesic edges to build a tensor network on the Poincare disk.
+start("#10234b", "#143a70")
+cx,cy,r = 186,350,113
+dot(cx,cy,r+2,"#071a30")
+radius = (cos(pi/5+pi/4)/cos(pi/5-pi/4))**.5
+pentagon = [radius*cmath.exp(1j*(tau*k/5-pi/2)) for k in range(5)]
+
+def disk(z):
+    return cx+r*z.real,cy+r*z.imag
+
+def arc_center(a,b):
+    return -1j*((1+abs(a)**2)*b-(1+abs(b)**2)*a)/(2*(a.conjugate()*b).imag)
+
+def reflect(z,c):
+    return c+(abs(c)**2-1)/(z-c).conjugate()
+
+pending = [(0j,pentagon,0)]
+seen = set()
+for z,vertices,depth in pending:
+    key = (round(z.real,6),round(z.imag,6))
+    if key in seen:
+        continue
+    seen.add(key)
+    for a,b in zip(vertices,vertices[1:]+vertices[:1]):
+        c = arc_center(a,b)
+        neighbor = reflect(z,c)
+        if abs(neighbor) < .966 and depth<5:
+            pending.append((neighbor,[reflect(v,c) for v in vertices],depth+1))
+        mid = (z+neighbor)/2
+        line([disk(z),disk(mid)],"#62dfe6",max(.75,1.9-.22*depth),.95)
+    dot(*disk(z),max(1.25,5-depth),cream if depth%2 else "#ffa95b")
+for i in range(120):
+    dot(*disk(cmath.exp(1j*tau*i/120)),1.4,cream)
+finish("quantum-information-and-spacetime")
+
+# Integrability. Three strands cross in the order of a Yang-Baxter braid.
+start("#482020","#952b22")
+colors = ["#ffba41","#66dfcd","#ffe9b3"]
+lanes = [0,1,2]
+for col, left in enumerate([0,1,0]):
+    x = 18+112*col
+    new = lanes.copy()
+    new[left],new[left+1] = lanes[left+1],lanes[left]
+    straight = 2 if left==0 else 0
+    for j in [left+1,straight,left]:
+        y = 271+77*j
+        v = 271+77*new.index(lanes[j])
+        def strand(h):
+            return f"M{x} {y+h}C{x+54} {y+h} {x+58} {v+h} {x+112} {v+h}"
+        path(strand(0),stroke="#64201c",width=39)
+        for h in range(-15,16,4):
+            path(strand(h),stroke=colors[lanes[j]],width=2.15,opacity=.98)
+    lanes = new
+for j in range(3):
+    for x,color in [(18,colors[j]),(354,colors[lanes[j]])]:
+        dot(x,271+77*j,5,color)
+finish("integrability-and-the-bethe-ansatz")
+
+# Geometric Langlands. Two sheets of a spectral curve meet at branch points.
+start("#301845","#4c276b")
+def spectral(x,y,sheet):
+    z = complex(x,y)
+    w = sheet*cmath.sqrt(z-1)*cmath.sqrt(z+1)
+    return (187+72*x+18*y,350+36*y-8*x-44*w.real)
+for sheet,ink in [(1,"#ffb8a0"),(-1,"#bdaaff")]:
+    for j in range(-16,17):
+        y = .05*j
+        line([spectral(i/20,y,sheet) for i in range(-38,39)],ink,1,.83)
+    for i in range(-38,39,2):
+        x = i/20
+        for side in [-1,1]:
+            line([spectral(x,side*j*.05,sheet) for j in range(17)],ink,.75,.75)
+for x in [-1,1]:
+    dot(*spectral(x,0,1),9,cream,.3)
+    dot(*spectral(x,0,1),4,cream)
+finish("geometric-langlands-and-gauge-theory")

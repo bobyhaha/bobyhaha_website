@@ -1,5 +1,46 @@
 [
   {
+    "slug": "quantum-information-and-spacetime",
+    "title": "Quantum Information and Spacetime",
+    "subject": "Physics",
+    "description": "How can entanglement encode the geometry of spacetime? Tensor networks and holographic codes lead to black holes and the information paradox.",
+    "pages": 525,
+    "lines": [
+      "Quantum",
+      "Information",
+      "and Spacetime"
+    ],
+    "size": 12
+  },
+  {
+    "slug": "integrability-and-the-bethe-ansatz",
+    "title": "Integrability and the Bethe Ansatz",
+    "subject": "Physics",
+    "also": "Mathematics",
+    "description": "Solve a quantum spin chain with the Bethe ansatz, then follow the same ideas into quantum groups, integrable field theories and AdS/CFT.",
+    "pages": 539,
+    "lines": [
+      "Integrability",
+      "and the",
+      "Bethe Ansatz"
+    ],
+    "size": 12
+  },
+  {
+    "slug": "geometric-langlands-and-gauge-theory",
+    "title": "Geometric Langlands and Gauge Theory",
+    "subject": "Mathematics",
+    "also": "Physics",
+    "description": "How does electric–magnetic duality connect to the Langlands correspondence? A path through bundles on curves, Hitchin systems and Hecke eigensheaves.",
+    "pages": 514,
+    "lines": [
+      "Geometric",
+      "Langlands and",
+      "Gauge Theory"
+    ],
+    "size": 12
+  },
+  {
     "slug": "scattering-amplitudes-and-the-amplituhedron",
     "title": "Scattering Amplitudes and the Amplituhedron",
     "subject": "Physics",
